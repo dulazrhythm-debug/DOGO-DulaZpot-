@@ -4,167 +4,113 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10110f">
-  <meta name="description" content="DOGO DulaZpot - Explore the world's dog breeds, their history, care, health and origins.">
+  <meta name="theme-color" content="#101713">
+  <meta name="description" content="DOGO DulaZpot - Explore dog breeds from around the world.">
   <title>DOGO DulaZpot | World Dog Encyclopedia</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
 
-<header class="header">
-  <a href="#" class="brand">
-    <span class="brand-icon">D</span>
-    <span>DOGO <b>DulaZpot</b><small>WORLD DOG ENCYCLOPEDIA</small></span>
-  </a>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-icon">🐾</span>
+      <span>DOGO<span class="brand-light"> DulaZpot</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#explore" data-en="Explore" data-si="සොයන්න">Explore</a>
+      <a href="#about" data-en="About" data-si="අපි ගැන">About</a>
+    </nav>
+    <button id="languageBtn" class="language-btn" type="button">සිංහල</button>
+  </header>
 
-  <nav class="nav">
-    <a href="#home" data-en="Home" data-si="මුල් පිටුව">Home</a>
-    <a href="#explore" data-en="Explore Dogs" data-si="බල්ලන් සොයන්න">Explore Dogs</a>
-    <a href="#countries" data-en="Countries" data-si="රටවල්">Countries</a>
-    <a href="#about" data-en="About" data-si="අප ගැන">About</a>
-  </nav>
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow" data-en="THE WORLD OF DOGS" data-si="සුනඛ ලෝකය">THE WORLD OF DOGS</p>
+        <h1 data-en="Discover the world, one breed at a time."
+            data-si="එක් එක් සුනඛ වර්ගය හරහා ලෝකය හඳුනාගන්න.">
+          Discover the world, one breed at a time.
+        </h1>
+        <p class="hero-description"
+           data-en="Explore dog breeds, their origins, personalities and care."
+           data-si="ලොව පුරා සුනඛ වර්ග, ඔවුන්ගේ උපත, ගතිගුණ සහ රැකවරණය ගැන දැනගන්න.">
+          Explore dog breeds, their origins, personalities and care.
+        </p>
+        <a href="#explore" class="hero-button" data-en="Explore breeds →" data-si="සුනඛ වර්ග බලන්න →">
+          Explore breeds →
+        </a>
+      </div>
+      <div class="hero-decoration">🐕</div>
+    </section>
 
-  <button id="languageBtn" class="language-btn">සිංහල</button>
-  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-</header>
-
-<main>
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <div class="eyebrow">
-        <span class="gold-dot"></span>
-        <span data-en="THE WORLD OF DOGS" data-si="සුනඛ ලෝකය">THE WORLD OF DOGS</span>
+    <section class="explore-section" id="explore">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-en="BREED DIRECTORY" data-si="සුනඛ නාමාවලිය">BREED DIRECTORY</p>
+          <h2 data-en="Find your favourite breed" data-si="ඔබ කැමති සුනඛ වර්ගය සොයන්න">
+            Find your favourite breed
+          </h2>
+        </div>
+        <p id="resultCount" class="result-count">0 breeds</p>
       </div>
 
-      <h1>
-        Discover the<br>
-        <span>World of Dogs.</span>
-      </h1>
+      <div class="filters">
+        <input id="searchInput" type="search"
+          placeholder="Search dog breeds..." autocomplete="off"
+          aria-label="Search dog breeds">
 
-      <p data-en="Explore every breed. Discover their history, personality, origins and everything you need to know about caring for them."
-         data-si="ලෝකයේ සුනඛ වර්ග සොයා යන්න. ඔවුන්ගේ ඉතිහාසය, ගතිගුණ, ආරම්භය සහ රැකවරණය පිළිබඳ සියල්ල ඉගෙන ගන්න.">
-        Explore every breed. Discover their history, personality, origins and everything you need to know about caring for them.
-      </p>
+        <select id="countryFilter" aria-label="Filter by country">
+          <option value="">All countries</option>
+        </select>
 
-      <a href="#explore" class="primary-btn">
-        <span data-en="EXPLORE DOG BREEDS" data-si="සුනඛ වර්ග සොයන්න">EXPLORE DOG BREEDS</span>
-        <span>↗</span>
-      </a>
+        <select id="climateFilter" aria-label="Filter by climate">
+          <option value="">All climates</option>
+          <option value="Cold">Cold climate</option>
+          <option value="Warm">Warm climate</option>
+          <option value="Adaptable">Adaptable</option>
+        </select>
 
-      <div class="hero-stats">
-        <div><strong id="breedCount">00</strong><small data-en="BREEDS" data-si="වර්ග">BREEDS</small></div>
-        <div><strong>02</strong><small data-en="LANGUAGES" data-si="භාෂා">LANGUAGES</small></div>
-        <div><strong>∞</strong><small data-en="DISCOVERIES" data-si="සොයාගැනීම්">DISCOVERIES</small></div>
-      </div>
-    </div>
-
-    <div class="hero-visual">
-      <div class="hero-image-frame">
-        <img src="https://images.unsplash.com/photo-1605568427561-40dd23c2acea?w=1000&q=85"
-             alt="Beautiful dog portrait">
-      </div>
-      <div class="hero-caption">
-        <span>01 / DISCOVER</span>
-        <span>EVERY DOG HAS A STORY.</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="intro section-wrap">
-    <div>
-      <span class="section-label" data-en="AN OPEN WORLD" data-si="විවෘත සුනඛ ලෝකයක්">AN OPEN WORLD</span>
-      <h2 data-en="More than just a breed." data-si="නමකට වඩා බොහෝ දේ.">More than just a breed.</h2>
-    </div>
-    <p data-en="A place to understand dogs beyond their appearance. Learn where they came from, how they live and what makes every breed unique."
-       data-si="බල්ලන්ගේ පෙනුමට එහා ගිය දැනුමක් ලබාගන්න. ඔවුන් පැමිණි රට, ජීවන රටාව සහ එක් එක් වර්ගයේ සුවිශේෂී ලක්ෂණ හඳුනාගන්න.">
-      A place to understand dogs beyond their appearance. Learn where they came from, how they live and what makes every breed unique.
-    </p>
-  </section>
-
-  <section class="explore section-wrap" id="explore">
-    <div class="section-heading">
-      <div>
-        <span class="section-label" data-en="BREED DIRECTORY" data-si="සුනඛ නාමාවලිය">BREED DIRECTORY</span>
-        <h2 data-en="Explore the breeds." data-si="සුනඛ වර්ග සොයන්න.">Explore the breeds.</h2>
-      </div>
-      <span class="result-count" id="resultCount">0 BREEDS</span>
-    </div>
-
-    <div class="search-panel">
-      <div class="search-box">
-        <span>⌕</span>
-        <input id="searchInput" type="search" placeholder="Search dog breeds..." autocomplete="off">
+        <button id="resetBtn" class="reset-btn" type="button">Reset</button>
       </div>
 
-      <select id="countryFilter" aria-label="Filter by country">
-        <option value="">All countries</option>
-      </select>
+      <div id="breedGrid" class="breed-grid"></div>
 
-      <select id="climateFilter" aria-label="Filter by climate">
-        <option value="">All climates</option>
-        <option value="Cold">Cold climate</option>
-        <option value="Temperate">Temperate climate</option>
-        <option value="Warm">Warm climate</option>
-        <option value="Adaptable">Adaptable</option>
-      </select>
+      <div id="emptyState" class="empty-state" hidden>
+        <span>🐾</span>
+        <h3 data-en="No breeds found" data-si="සුනඛ වර්ග හමු වුණේ නැහැ">No breeds found</h3>
+        <p data-en="Try another name or filter." data-si="වෙනත් නමක් හෝ පෙරහනක් උත්සාහ කරන්න.">
+          Try another name or filter.
+        </p>
+      </div>
+    </section>
 
-      <button id="resetBtn" class="reset-btn">↺ Reset</button>
-    </div>
-
-    <div class="breed-grid" id="breedGrid"></div>
-
-    <div class="empty-state" id="emptyState" hidden>
-      <span>⌕</span>
-      <h3>No breeds found</h3>
-      <p>Try another search or filter.</p>
-    </div>
-  </section>
-
-  <section class="countries-section" id="countries">
-    <div class="section-wrap">
-      <span class="section-label" data-en="DISCOVER BY ORIGIN" data-si="උපන් රට අනුව">DISCOVER BY ORIGIN</span>
-      <h2 data-en="Dogs around the world." data-si="ලොව පුරා සුනඛයෝ.">Dogs around the world.</h2>
-      <p class="muted" data-en="Explore breeds through the countries where their histories began."
-         data-si="සුනඛ වර්ගවල ඉතිහාසය ආරම්භ වූ රටවල් අනුව සොයා බලන්න.">
-        Explore breeds through the countries where their histories began.
-      </p>
-      <div id="countryGrid" class="country-grid"></div>
-    </div>
-  </section>
-
-  <section class="about-section section-wrap" id="about">
-    <div class="about-mark">D.</div>
-    <div>
-      <span class="section-label">ABOUT DOGO</span>
-      <h2 data-en="Every breed deserves to be understood."
-          data-si="සෑම සුනඛ වර්ගයක්ම නිවැරදිව හඳුනාගනිමු.">
-        Every breed deserves to be understood.
+    <section class="about-section" id="about">
+      <p class="eyebrow" data-en="ABOUT DOGO" data-si="DOGO ගැන">ABOUT DOGO</p>
+      <h2 data-en="A little more understanding. A lot more love."
+          data-si="වැඩි අවබෝධයක්. වැඩි ආදරයක්.">
+        A little more understanding. A lot more love.
       </h2>
-      <p data-en="DOGO DulaZpot is a growing educational dog encyclopedia. Our goal is to make reliable dog breed knowledge accessible to everyone."
-         data-si="DOGO DulaZpot යනු වර්ධනය වෙමින් පවතින අධ්‍යාපනික සුනඛ විශ්වකෝෂයකි. විශ්වාසදායක සුනඛ දැනුම සැමට ලබාදීම අපගේ අරමුණයි.">
-        DOGO DulaZpot is a growing educational dog encyclopedia. Our goal is to make reliable dog breed knowledge accessible to everyone.
+      <p data-en="DOGO DulaZpot is a growing dog-breed learning project. Discover the unique stories and needs of dogs around the world."
+         data-si="DOGO DulaZpot යනු ලොව පුරා සුනඛ වර්ග පිළිබඳ දැනුම ලබාදෙන වර්ධනය වෙමින් පවතින ව්‍යාපෘතියකි.">
+        DOGO DulaZpot is a growing dog-breed learning project. Discover the unique stories and needs of dogs around the world.
       </p>
+    </section>
+  </main>
+
+  <footer>
+    <a class="footer-brand" href="#">🐾 DOGO DulaZpot</a>
+    <p>Created &amp; Developed by DULEN SATHMIRA</p>
+    <p>© <span id="year"></span> DOGO DulaZpot. All rights reserved.</p>
+  </footer>
+
+  <div id="profileModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+      <button id="closeModal" class="close-modal" type="button" aria-label="Close">×</button>
+      <div id="profileContent"></div>
     </div>
-  </section>
-</main>
+  </div>
 
-<footer class="footer">
-  <a href="#" class="footer-brand">DOGO <span>DulaZpot</span></a>
-  <p>THE WORLD OF DOGS · BUILT WITH PASSION</p>
-  <small>© 2026 DOGO DulaZpot. Educational project.</small>
-</footer>
-
-<div id="profileModal" class="modal" aria-hidden="true">
-  <div class="modal-backdrop" id="modalBackdrop"></div>
-  <article class="profile-panel">
-    <button class="close-modal" id="closeModal" aria-label="Close">×</button>
-    <div id="profileContent"></div>
-  </article>
-</div>
-
-<script src="app.js"></script>
 </body>
 </html>
