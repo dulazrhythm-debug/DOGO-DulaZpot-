@@ -1,159 +1,170 @@
+
 <!DOCTYPE html>
-<html lang="si">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DOGO DulaZpot</title>
-  <link rel="stylesheet" href="./style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10110f">
+  <meta name="description" content="DOGO DulaZpot - Explore the world's dog breeds, their history, care, health and origins.">
+  <title>DOGO DulaZpot | World Dog Encyclopedia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-inner">
-      <span class="eyebrow">GLOBAL CANINE ARCHIVE</span>
-      <h1>DOGO DulaZpot</h1>
-      <p>ලෝකයේ බලු වර්ග — නමින්, රටින් හෝ දේශගුණයෙන් සොයන්න.</p>
-    </div>
-  </header>
 
-  <section class="toolbar">
-    <div class="toolbar-inner">
-      <input id="searchInput" type="search" placeholder="නම සර්ච් කරන්න..." />
-      <select id="countryFilter"><option value="all">සියලුම රටවල්</option></select>
-      <select id="climateFilter">
-        <option value="all">සියලුම දේශගුණයන්</option>
-        <option value="Cold">Cold</option>
-        <option value="Moderate">Moderate</option>
-        <option value="Tropical">Tropical</option>
-      </select>
+<header class="header">
+  <a href="#" class="brand">
+    <span class="brand-icon">D</span>
+    <span>DOGO <b>DulaZpot</b><small>WORLD DOG ENCYCLOPEDIA</small></span>
+  </a>
+
+  <nav class="nav">
+    <a href="#home" data-en="Home" data-si="මුල් පිටුව">Home</a>
+    <a href="#explore" data-en="Explore Dogs" data-si="බල්ලන් සොයන්න">Explore Dogs</a>
+    <a href="#countries" data-en="Countries" data-si="රටවල්">Countries</a>
+    <a href="#about" data-en="About" data-si="අප ගැන">About</a>
+  </nav>
+
+  <button id="languageBtn" class="language-btn">සිංහල</button>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="eyebrow">
+        <span class="gold-dot"></span>
+        <span data-en="THE WORLD OF DOGS" data-si="සුනඛ ලෝකය">THE WORLD OF DOGS</span>
+      </div>
+
+      <h1>
+        Discover the<br>
+        <span>World of Dogs.</span>
+      </h1>
+
+      <p data-en="Explore every breed. Discover their history, personality, origins and everything you need to know about caring for them."
+         data-si="ලෝකයේ සුනඛ වර්ග සොයා යන්න. ඔවුන්ගේ ඉතිහාසය, ගතිගුණ, ආරම්භය සහ රැකවරණය පිළිබඳ සියල්ල ඉගෙන ගන්න.">
+        Explore every breed. Discover their history, personality, origins and everything you need to know about caring for them.
+      </p>
+
+      <a href="#explore" class="primary-btn">
+        <span data-en="EXPLORE DOG BREEDS" data-si="සුනඛ වර්ග සොයන්න">EXPLORE DOG BREEDS</span>
+        <span>↗</span>
+      </a>
+
+      <div class="hero-stats">
+        <div><strong id="breedCount">00</strong><small data-en="BREEDS" data-si="වර්ග">BREEDS</small></div>
+        <div><strong>02</strong><small data-en="LANGUAGES" data-si="භාෂා">LANGUAGES</small></div>
+        <div><strong>∞</strong><small data-en="DISCOVERIES" data-si="සොයාගැනීම්">DISCOVERIES</small></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-image-frame">
+        <img src="https://images.unsplash.com/photo-1605568427561-40dd23c2acea?w=1000&q=85"
+             alt="Beautiful dog portrait">
+      </div>
+      <div class="hero-caption">
+        <span>01 / DISCOVER</span>
+        <span>EVERY DOG HAS A STORY.</span>
+      </div>
     </div>
   </section>
 
-  <div class="status-bar" id="statusBar"></div>
-  <main class="grid" id="dogGrid"></main>
-
-  <div class="modal" id="dogModal" aria-hidden="true">
-    <div class="modal-card">
-      <button class="close-btn" id="closeModal" aria-label="Close">&times;</button>
-      <div id="modalBody"></div>
+  <section class="intro section-wrap">
+    <div>
+      <span class="section-label" data-en="AN OPEN WORLD" data-si="විවෘත සුනඛ ලෝකයක්">AN OPEN WORLD</span>
+      <h2 data-en="More than just a breed." data-si="නමකට වඩා බොහෝ දේ.">More than just a breed.</h2>
     </div>
-  </div>
+    <p data-en="A place to understand dogs beyond their appearance. Learn where they came from, how they live and what makes every breed unique."
+       data-si="බල්ලන්ගේ පෙනුමට එහා ගිය දැනුමක් ලබාගන්න. ඔවුන් පැමිණි රට, ජීවන රටාව සහ එක් එක් වර්ගයේ සුවිශේෂී ලක්ෂණ හඳුනාගන්න.">
+      A place to understand dogs beyond their appearance. Learn where they came from, how they live and what makes every breed unique.
+    </p>
+  </section>
 
-  <script>
-    const DOGS = [
-      {
-        name: "Sinhala Hound (සිංහල සුනඛයා)",
-        origin: "Sri Lanka",
-        climate: "Tropical",
-        lifespan: "12 - 15 අවුරුදු",
-        colors: "දුඹුරු, කළු, සුදු, මිශ්‍ර",
-        lineage: "Indigenous / Pariah Hound",
-        suitable: "ශ්‍රී ලංකාව සහ නිවර්තන රටවල්",
-        history: "ශ්‍රී ලංකාවේ දේශීය සුනඛ පරම්පරාවකි.",
-        essentials: "නිතිපතා එන්නත් සහ ආරක්ෂිත මිදුලක්.",
-        care: "නඩත්තු කිරීම පහසුයි; සතියකට වරක් පිරිසිදු කරන්න.",
-        diet: "ලුණු/මිරිස් රහිත බත්, මස් හෝ මාළු, එළවළු, ජලය.",
-        wiki: "https://en.wikipedia.org/wiki/Sinhala_Hound"
-      },
-      {
-        name: "German Shepherd",
-        origin: "Germany",
-        climate: "Moderate",
-        lifespan: "9 - 13 අවුරුදු",
-        colors: "කළු/දුඹුරු, කළු, Sable",
-        lineage: "Herding Group",
-        suitable: "මධ්‍යස්ථ සහ සිසිල් රටවල්",
-        history: "1899 ජර්මනියේදී ආරක්ෂාව සහ පාලනය සඳහා ඇති කරන ලදී.",
-        essentials: "Hip/elbow checks සහ මුල් පුහුණුව.",
-        care: "දිනපතා ව්‍යායාම සහ grooming.",
-        diet: "ප්‍රෝටීන් බහුල ආහාර සහ ජලය.",
-        wiki: "https://en.wikipedia.org/wiki/German_Shepherd"
-      },
-      {
-        name: "Siberian Husky",
-        origin: "Russia / Siberia",
-        climate: "Cold",
-        lifespan: "12 - 14 අවුරුදු",
-        colors: "කළු/සුදු, අළු/සුදු, රතු/සුදු",
-        lineage: "Working Group",
-        suitable: "සීතල දේශගුණයක් ඇති රටවල්",
-        history: "හිම මත කරත්ත ඇදීම සඳහා භාවිතා කර ඇත.",
-        essentials: "උස වැට සහ සිසිල් සෙවණ.",
-        care: "අධික උෂ්ණත්වයට අපහසුයි; වැඩි ඇවිදීම් අවශ්‍යයි.",
-        diet: "සමබර මේද හා ප්‍රෝටීන් ආහාර.",
-        wiki: "https://en.wikipedia.org/wiki/Siberian_Husky"
-      }
-    ];
+  <section class="explore section-wrap" id="explore">
+    <div class="section-heading">
+      <div>
+        <span class="section-label" data-en="BREED DIRECTORY" data-si="සුනඛ නාමාවලිය">BREED DIRECTORY</span>
+        <h2 data-en="Explore the breeds." data-si="සුනඛ වර්ග සොයන්න.">Explore the breeds.</h2>
+      </div>
+      <span class="result-count" id="resultCount">0 BREEDS</span>
+    </div>
 
-    const grid = document.getElementById("dogGrid");
-    const searchInput = document.getElementById("searchInput");
-    const countryFilter = document.getElementById("countryFilter");
-    const climateFilter = document.getElementById("climateFilter");
-    const statusBar = document.getElementById("statusBar");
-    const modal = document.getElementById("dogModal");
-    const modalBody = document.getElementById("modalBody");
+    <div class="search-panel">
+      <div class="search-box">
+        <span>⌕</span>
+        <input id="searchInput" type="search" placeholder="Search dog breeds..." autocomplete="off">
+      </div>
 
-    [...new Set(DOGS.map(d => d.origin))].sort().forEach(c => {
-      const o = document.createElement("option");
-      o.value = c;
-      o.textContent = c;
-      countryFilter.appendChild(o);
-    });
+      <select id="countryFilter" aria-label="Filter by country">
+        <option value="">All countries</option>
+      </select>
 
-    function render() {
-      const q = searchInput.value.trim().toLowerCase();
-      const c = countryFilter.value;
-      const cl = climateFilter.value;
-      const list = DOGS.filter(d =>
-        (!q || d.name.toLowerCase().includes(q) || d.origin.toLowerCase().includes(q)) &&
-        (c === "all" || d.origin === c) &&
-        (cl === "all" || d.climate === cl)
-      );
-      statusBar.textContent = `පෙන්වන ෆයිල්: ${list.length} / ${DOGS.length}`;
-      grid.innerHTML = "";
-      list.forEach((dog, i) => {
-        const card = document.createElement("article");
-        card.className = "dog-card";
-        card.innerHTML = `
-          <div class="card-head"><span class="file-no">#${i + 1}</span><span class="pill climate">${dog.climate}</span></div>
-          <h3>${dog.name}</h3>
-          <p class="origin">රට: <strong>${dog.origin}</strong></p>
-          <p class="meta">ආයු කාලය: ${dog.lifespan}</p>
-          <p class="meta">පාටවල්: ${dog.colors}</p>
-          <span class="open-hint">විස්තර විවෘත කරන්න →</span>
-        `;
-        card.onclick = () => {
-          modalBody.innerHTML = `
-            <span class="pill climate">${dog.lineage}</span>
-            <h2 style="margin-top:0.5rem">${dog.name}</h2>
-            <p class="meta">${dog.origin} • ${dog.climate} • ${dog.lifespan}</p>
-            <div class="photo-links">
-              <h3>Wikipedia ඡායාරූප සබැඳි</h3>
-              <div class="link-grid">
-                <a class="wiki-chip" href="${dog.wiki}" target="_blank" rel="noopener">Wikipedia Main ↗</a>
-                <a class="wiki-chip" href="https://commons.wikimedia.org/wiki/Special:Search?search=${encodeURIComponent(dog.name + ' puppy')}" target="_blank" rel="noopener">කුඩා කාලය ↗</a>
-                <a class="wiki-chip" href="https://commons.wikimedia.org/wiki/Special:Search?search=${encodeURIComponent(dog.name + ' profile')}" target="_blank" rel="noopener">පැති පෙනුම ↗</a>
-              </div>
-            </div>
-            <div class="info-grid">
-              <div class="info-box"><h4>හදන්න පුළුවන් රටවල්</h4><p>${dog.suitable}</p></div>
-              <div class="info-box"><h4>අතීතය</h4><p>${dog.history}</p></div>
-              <div class="info-box"><h4>හදන්න දැනගන්න ඕන දේවල්</h4><p>${dog.essentials}</p></div>
-              <div class="info-box"><h4>හදන විදිය</h4><p>${dog.care}</p></div>
-              <div class="info-box full"><h4>කන්න බොන්න දෙන්න ඕන විදිය</h4><p>${dog.diet}</p></div>
-            </div>
-          `;
-          modal.classList.add("open");
-        };
-        grid.appendChild(card);
-      });
-    }
+      <select id="climateFilter" aria-label="Filter by climate">
+        <option value="">All climates</option>
+        <option value="Cold">Cold climate</option>
+        <option value="Temperate">Temperate climate</option>
+        <option value="Warm">Warm climate</option>
+        <option value="Adaptable">Adaptable</option>
+      </select>
 
-    searchInput.oninput = render;
-    countryFilter.onchange = render;
-    climateFilter.onchange = render;
-    document.getElementById("closeModal").onclick = () => modal.classList.remove("open");
-    modal.onclick = e => { if (e.target === modal) modal.classList.remove("open"); };
-    render();
-  </script>
+      <button id="resetBtn" class="reset-btn">↺ Reset</button>
+    </div>
+
+    <div class="breed-grid" id="breedGrid"></div>
+
+    <div class="empty-state" id="emptyState" hidden>
+      <span>⌕</span>
+      <h3>No breeds found</h3>
+      <p>Try another search or filter.</p>
+    </div>
+  </section>
+
+  <section class="countries-section" id="countries">
+    <div class="section-wrap">
+      <span class="section-label" data-en="DISCOVER BY ORIGIN" data-si="උපන් රට අනුව">DISCOVER BY ORIGIN</span>
+      <h2 data-en="Dogs around the world." data-si="ලොව පුරා සුනඛයෝ.">Dogs around the world.</h2>
+      <p class="muted" data-en="Explore breeds through the countries where their histories began."
+         data-si="සුනඛ වර්ගවල ඉතිහාසය ආරම්භ වූ රටවල් අනුව සොයා බලන්න.">
+        Explore breeds through the countries where their histories began.
+      </p>
+      <div id="countryGrid" class="country-grid"></div>
+    </div>
+  </section>
+
+  <section class="about-section section-wrap" id="about">
+    <div class="about-mark">D.</div>
+    <div>
+      <span class="section-label">ABOUT DOGO</span>
+      <h2 data-en="Every breed deserves to be understood."
+          data-si="සෑම සුනඛ වර්ගයක්ම නිවැරදිව හඳුනාගනිමු.">
+        Every breed deserves to be understood.
+      </h2>
+      <p data-en="DOGO DulaZpot is a growing educational dog encyclopedia. Our goal is to make reliable dog breed knowledge accessible to everyone."
+         data-si="DOGO DulaZpot යනු වර්ධනය වෙමින් පවතින අධ්‍යාපනික සුනඛ විශ්වකෝෂයකි. විශ්වාසදායක සුනඛ දැනුම සැමට ලබාදීම අපගේ අරමුණයි.">
+        DOGO DulaZpot is a growing educational dog encyclopedia. Our goal is to make reliable dog breed knowledge accessible to everyone.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <a href="#" class="footer-brand">DOGO <span>DulaZpot</span></a>
+  <p>THE WORLD OF DOGS · BUILT WITH PASSION</p>
+  <small>© 2026 DOGO DulaZpot. Educational project.</small>
+</footer>
+
+<div id="profileModal" class="modal" aria-hidden="true">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <article class="profile-panel">
+    <button class="close-modal" id="closeModal" aria-label="Close">×</button>
+    <div id="profileContent"></div>
+  </article>
+</div>
+
+<script src="app.js"></script>
 </body>
 </html>
