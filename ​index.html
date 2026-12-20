@@ -3,215 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>World Dog Encyclopedia | ලෝක සුනඛ විශ්වකෝෂය</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --panel: #111827;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --accent: #38bdf8;
-      --accent2: #f59e0b;
-      --border: #334155;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Noto Sans Sinhala", sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
-    header {
-      background: linear-gradient(135deg, #0284c7, #1d4ed8);
-      padding: 2rem 1rem;
-      text-align: center;
-    }
-    header h1 { font-size: 2rem; margin-bottom: 0.4rem; }
-    header p { color: #e0f2fe; font-size: 0.98rem; }
-
-    .controls {
-      max-width: 1200px;
-      margin: 1.25rem auto;
-      padding: 1rem;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.75rem;
-    }
-    input, select {
-      width: 100%;
-      padding: 0.75rem 0.9rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
-    }
-    input:focus, select:focus { border-color: var(--accent); }
-
-    .meta-bar {
-      max-width: 1200px;
-      margin: 0 auto 0.75rem;
-      padding: 0 1rem;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .grid {
-      max-width: 1200px;
-      margin: 0 auto 3rem;
-      padding: 0 1rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1rem;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
-    .card-top { display: flex; align-items: center; gap: 0.75rem; }
-    .card-top svg { width: 64px; height: 56px; flex-shrink: 0; border-radius: 8px; background: #0f172a; }
-    .card h3 { font-size: 1.05rem; color: #fff; }
-    .card .country { font-size: 0.88rem; color: var(--muted); }
-    .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-    .tag {
-      font-size: 0.76rem;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.15);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-    .tag.climate {
-      background: rgba(245, 158, 11, 0.15);
-      color: #fcd34d;
-      border-color: rgba(245, 158, 11, 0.35);
-    }
-
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.82);
-      z-index: 50;
-      padding: 1rem;
-      overflow-y: auto;
-    }
-    .modal.open { display: block; }
-    .modal-box {
-      max-width: 920px;
-      margin: 2rem auto;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.5rem;
-      position: relative;
-    }
-    .close {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      width: 36px;
-      height: 36px;
-      font-size: 1.2rem;
-      cursor: pointer;
-    }
-    .wiki-link {
-      display: inline-block;
-      margin-top: 0.6rem;
-      padding: 0.55rem 0.95rem;
-      background: var(--accent);
-      color: #0f172a;
-      font-weight: 700;
-      text-decoration: none;
-      border-radius: 8px;
-      font-size: 0.9rem;
-    }
-    .views {
-      margin-top: 1.1rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 0.75rem;
-    }
-    .view-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.65rem;
-      text-align: center;
-    }
-    .view-card svg { width: 100%; height: 120px; background: #0f172a; border-radius: 8px; }
-    .view-card p { margin-top: 0.4rem; font-size: 0.85rem; color: var(--muted); }
-
-    .details {
-      margin-top: 1.1rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 0.75rem;
-    }
-    .box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.9rem;
-    }
-    .box h4 { color: var(--accent); margin-bottom: 0.35rem; font-size: 0.95rem; }
-    .box p { font-size: 0.9rem; color: var(--muted); }
-
-    footer {
-      text-align: center;
-      padding: 1.5rem 1rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      font-size: 0.88rem;
-    }
-  </style>
+  <title>DOGO DulaZpot — World Dog Encyclopedia</title>
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <header>
-    <h1>🐾 ලෝක සුනඛ විශ්වකෝෂය</h1>
-    <p>නම, රට හෝ දේශගුණය අනුව සොයන්න • 2D පෙනුම් • Wikipedia සබැඳි</p>
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">GLOBAL CANINE ARCHIVE</span>
+      <h1>DOGO DulaZpot</h1>
+      <p>ලෝකයේ බලු වර්ග — නමින්, රටින් හෝ දේශගුණයෙන් සොයන්න. ඡායාරූප සඳහා Wikipedia සබැඳි; සියලුම විස්තර මෙහිම.</p>
+    </div>
   </header>
 
-  <section class="controls">
-    <input id="searchInput" type="search" placeholder="නම සර්ච් කරන්න (උදා: Husky, Sinhala Hound)..." />
-    <select id="countryFilter">
-      <option value="all">සියලුම රටවල්</option>
-    </select>
-    <select id="climateFilter">
-      <option value="all">සියලුම දේශගුණයන්</option>
-      <option value="Cold">සීතල (Cold)</option>
-      <option value="Moderate">මධ්‍යස්ථ (Moderate)</option>
-      <option value="Tropical">නිවර්තන / උෂ්ණ (Tropical)</option>
-    </select>
+  <section class="toolbar" aria-label="Filters">
+    <div class="toolbar-inner">
+      <input id="searchInput" type="search" placeholder="නම සර්ච් කරන්න (උදා: Husky, Sinhala Hound)..." />
+      <select id="countryFilter">
+        <option value="all">සියලුම රටවල්</option>
+      </select>
+      <select id="climateFilter">
+        <option value="all">සියලුම දේශගුණයන්</option>
+        <option value="Cold">සීතල (Cold)</option>
+        <option value="Moderate">මධ්‍යස්ථ (Moderate)</option>
+        <option value="Tropical">නිවර්තන / උෂ්ණ (Tropical)</option>
+      </select>
+    </div>
   </section>
 
-  <div class="meta-bar" id="metaBar"></div>
-  <main class="grid" id="grid"></main>
+  <div class="status-bar" id="statusBar"></div>
+  <main class="grid" id="dogGrid"></main>
 
-  <div class="modal" id="modal" aria-hidden="true">
-    <div class="modal-box">
-      <button class="close" id="closeBtn" aria-label="Close">&times;</button>
-      <div id="modalContent"></div>
+  <div class="modal" id="dogModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button class="close-btn" id="closeModal" aria-label="Close">&times;</button>
+      <div id="modalBody"></div>
     </div>
   </div>
 
-  <footer>World Dog Encyclopedia • GitHub Pages Ready</footer>
+  <footer class="footer">
+    <p>DOGO DulaZpot • සියලුම ඡායාරූප සබැඳි Wikipedia වෙත යොමු කෙරේ</p>
+  </footer>
 
   <script>
     const DOGS = [
       {
+        id: "sinhala-hound",
         name: "Sinhala Hound (සිංහල සුනඛයා)",
         origin: "Sri Lanka",
         suitable: "ශ්‍රී ලංකාව සහ උෂ්ණ/නිවර්තන රටවල්",
@@ -220,12 +56,19 @@
         colors: "දුඹුරු, කළු, සුදු, මිශ්‍ර",
         lineage: "Indigenous / Pariah Hound",
         history: "ශ්‍රී ලංකාවේ දේශීය සුනඛ පරම්පරාවකි; ස්වභාවික ඔරොත්තු දීම ඉහළයි.",
-        care: "නඩත්තු කිරීම පහසුයි; නිතිපතා එන්නත් සහ පිරිසිදුකම අවශ්‍යයි.",
-        diet: "ලුණු/මිරිස් රහිත බත්, මස්/මාළු, එළවළු හෝ සුනඛ ආහාර සහ පිරිසිදු ජලය.",
-        wiki: "https://en.wikipedia.org/wiki/Sinhala_Hound",
-        color: "#d97706"
+        essentials: "නිතිපතා එන්නත්, පරපෝෂිත පාලනය සහ ආරක්ෂිත මිදුලක්.",
+        care: "නඩත්තු කිරීම පහසුයි; සතියකට වරක් ලොම් පිරිසිදු කරන්න.",
+        diet: "ලුණු/මිරිස් රහිත බත්, මස් හෝ මාළු, එළවළු හෝ සුනඛ ආහාර සහ පිරිසිදු ජලය.",
+        wiki: {
+          main: "https://en.wikipedia.org/wiki/Sinhala_Hound",
+          puppyFront: "https://commons.wikimedia.org/wiki/Special:Search?search=Sinhala+Hound+puppy+front",
+          puppySide: "https://commons.wikimedia.org/wiki/Special:Search?search=Sinhala+Hound+puppy+side",
+          adultFront: "https://commons.wikimedia.org/wiki/Special:Search?search=Sinhala+Hound+front",
+          adultSide: "https://commons.wikimedia.org/wiki/Special:Search?search=Sinhala+Hound+profile"
+        }
       },
       {
+        id: "german-shepherd",
         name: "German Shepherd",
         origin: "Germany",
         suitable: "මධ්‍යස්ථ සහ සිසිල් පරිසර ඇති රටවල්",
@@ -234,12 +77,19 @@
         colors: "කළු/දුඹුරු, තනි කළු, Sable",
         lineage: "Herding Group",
         history: "1899 ජර්මනියේදී ආරක්ෂාව සහ පාලනය සඳහා අභිජනනය කරන ලදී.",
-        care: "දිනපතා ව්‍යායාම, මුල් පුහුණුව සහ ලොම් පීරීම අවශ්‍යයි.",
+        essentials: "Hip/elbow health checks, මානසික ක්‍රියාකාරකම් සහ ස්ථිර නායකත්වය.",
+        care: "දිනපතා ව්‍යායාම, මුල් socialization සහ ලොම් පීරීම අවශ්‍යයි.",
         diet: "ප්‍රෝටීන් බහුල kibble, තම්බාගත් මස්, එළවළු.",
-        wiki: "https://en.wikipedia.org/wiki/German_Shepherd",
-        color: "#92400e"
+        wiki: {
+          main: "https://en.wikipedia.org/wiki/German_Shepherd",
+          puppyFront: "https://commons.wikimedia.org/wiki/Special:Search?search=German+Shepherd+puppy+front",
+          puppySide: "https://commons.wikimedia.org/wiki/Special:Search?search=German+Shepherd+puppy+side",
+          adultFront: "https://commons.wikimedia.org/wiki/Special:Search?search=German+Shepherd+front",
+          adultSide: "https://commons.wikimedia.org/wiki/Special:Search?search=German+Shepherd+profile"
+        }
       },
       {
+        id: "siberian-husky",
         name: "Siberian Husky",
         origin: "Russia / Siberia",
         suitable: "සීතල දේශගුණයක් ඇති රටවල්",
@@ -248,12 +98,19 @@
         colors: "කළු/සුදු, අළු/සුදු, රතු/සුදු",
         lineage: "Working / Sled Group",
         history: "සයිබීරියාවේ හිම මත කරත්ත ඇදීම සඳහා භාවිතා කර ඇත.",
-        care: "අධික උෂ්ණත්වයට අපහසුයි; දිගු ඇවිදීම්/දිවීම් අවශ්‍යයි.",
+        essentials: "උස වැට (escape artist නිසා), සිසිල් සෙවණ සහ දිගු ඇවිදීම්.",
+        care: "අධික උෂ්ණත්වයට අපහසුයි; shedding කාලයේ වැඩි grooming අවශ්‍යයි.",
         diet: "සමබර මේද හා ප්‍රෝටීන් ආහාර, සැමන් තෙල්.",
-        wiki: "https://en.wikipedia.org/wiki/Siberian_Husky",
-        color: "#38bdf8"
+        wiki: {
+          main: "https://en.wikipedia.org/wiki/Siberian_Husky",
+          puppyFront: "https://commons.wikimedia.org/wiki/Special:Search?search=Siberian+Husky+puppy+front",
+          puppySide: "https://commons.wikimedia.org/wiki/Special:Search?search=Siberian+Husky+puppy+side",
+          adultFront: "https://commons.wikimedia.org/wiki/Special:Search?search=Siberian+Husky+front",
+          adultSide: "https://commons.wikimedia.org/wiki/Special:Search?search=Siberian+Husky+profile"
+        }
       },
       {
+        id: "shiba-inu",
         name: "Shiba Inu",
         origin: "Japan",
         suitable: "මධ්‍යස්ථ දේශගුණයක් ඇති රටවල්",
@@ -262,12 +119,19 @@
         colors: "රතු, Sesame, කළු/දුඹුරු",
         lineage: "Spitz Group",
         history: "ජපානයේ පැරණි දඩයම් බලු වර්ගයකි.",
-        care: "පිරිසිදුකමට කැමතියි; ඉවසීමෙන් පුහුණු කළ යුතුයි.",
-        diet: "පාලිත ප්‍රමාණයේ සමබර ආහාර.",
-        wiki: "https://en.wikipedia.org/wiki/Shiba_Inu",
-        color: "#f97316"
+        essentials: "Leash training, ඉවසීම සහ පිරිසිදු පරිසරයක්.",
+        care: "පිරිසිදුකමට කැමතියි; ස්වාධීන ගති ඇති නිසා ක්‍රමානුකූල පුහුණුව අවශ්‍යයි.",
+        diet: "පාලිත ප්‍රමාණයේ සමබර ආහාර (තරබාරුකම වළක්වන්න).",
+        wiki: {
+          main: "https://en.wikipedia.org/wiki/Shiba_Inu",
+          puppyFront: "https://commons.wikimedia.org/wiki/Special:Search?search=Shiba+Inu+puppy+front",
+          puppySide: "https://commons.wikimedia.org/wiki/Special:Search?search=Shiba+Inu+puppy+side",
+          adultFront: "https://commons.wikimedia.org/wiki/Special:Search?search=Shiba+Inu+front",
+          adultSide: "https://commons.wikimedia.org/wiki/Special:Search?search=Shiba+Inu+profile"
+        }
       },
       {
+        id: "golden-retriever",
         name: "Golden Retriever",
         origin: "Scotland",
         suitable: "මධ්‍යස්ථ දේශගුණයක් ඇති රටවල්",
@@ -276,12 +140,19 @@
         colors: "රන්වන්, ලා කහ",
         lineage: "Sporting / Retriever",
         history: "දඩයම් කළ පක්ෂීන් ගෙන ඒම සඳහා ස්කොට්ලන්තයේදී ඇති කරන ලදී.",
-        care: "පවුලට හිතකාමීයි; නිතිපතා grooming සහ ව්‍යායාම අවශ්‍යයි.",
+        essentials: "පවුලේ සමීප බව, ක්‍රීඩා/පිහිනුම් සහ සමබර පෝෂණය.",
+        care: "ඉතා හිතකාමීයි; නිතිපතා grooming සහ ව්‍යායාම අවශ්‍යයි.",
         diet: "සමබර ප්‍රෝටීන් සහ තන්තු අඩංගු ආහාර.",
-        wiki: "https://en.wikipedia.org/wiki/Golden_Retriever",
-        color: "#eab308"
+        wiki: {
+          main: "https://en.wikipedia.org/wiki/Golden_Retriever",
+          puppyFront: "https://commons.wikimedia.org/wiki/Special:Search?search=Golden+Retriever+puppy+front",
+          puppySide: "https://commons.wikimedia.org/wiki/Special:Search?search=Golden+Retriever+puppy+side",
+          adultFront: "https://commons.wikimedia.org/wiki/Special:Search?search=Golden+Retriever+front",
+          adultSide: "https://commons.wikimedia.org/wiki/Special:Search?search=Golden+Retriever+profile"
+        }
       },
       {
+        id: "rhodesian-ridgeback",
         name: "Rhodesian Ridgeback",
         origin: "South Africa",
         suitable: "උෂ්ණ / නිවර්තන සහ මධ්‍යස්ථ රටවල්",
@@ -290,87 +161,65 @@
         colors: "Wheaten / Light to Red Wheaten",
         lineage: "Hound Group",
         history: "දකුණු අප්‍රිකාවේ දඩයම් සහ ආරක්ෂාව සඳහා භාවිතා කර ඇත.",
+        essentials: "විශාල ඉඩකඩ, ශක්තිමත් වැට සහ මුල් පුහුණුව.",
         care: "ශක්තිමත් ව්‍යායාම සහ ස්ථිර පුහුණුව අවශ්‍යයි.",
         diet: "ප්‍රෝටීන් බහුල සමබර ආහාර.",
-        wiki: "https://en.wikipedia.org/wiki/Rhodesian_Ridgeback",
-        color: "#c2410c"
+        wiki: {
+          main: "https://en.wikipedia.org/wiki/Rhodesian_Ridgeback",
+          puppyFront: "https://commons.wikimedia.org/wiki/Special:Search?search=Rhodesian+Ridgeback+puppy+front",
+          puppySide: "https://commons.wikimedia.org/wiki/Special:Search?search=Rhodesian+Ridgeback+puppy+side",
+          adultFront: "https://commons.wikimedia.org/wiki/Special:Search?search=Rhodesian+Ridgeback+front",
+          adultSide: "https://commons.wikimedia.org/wiki/Special:Search?search=Rhodesian+Ridgeback+profile"
+        }
       }
     ];
 
-    function svg2D(mode, color) {
-      const side = mode.endsWith("side");
-      const puppy = mode.startsWith("puppy");
-      const bodyW = puppy ? 46 : 62;
-      const bodyH = puppy ? 24 : 30;
-      const legH = puppy ? 16 : 24;
-      return `
-        <svg viewBox="0 0 140 100" xmlns="http://www.w3.org/2000/svg">
-          <rect x="0" y="0" width="140" height="100" rx="10" fill="#0f172a"/>
-          ${side ? `
-            <ellipse cx="66" cy="58" rx="${bodyW / 2}" ry="${bodyH / 2}" fill="${color}"/>
-            <circle cx="98" cy="42" r="${puppy ? 13 : 15}" fill="${color}"/>
-            <polygon points="90,30 84,16 96,28" fill="${color}"/>
-            <circle cx="103" cy="40" r="2.2" fill="#fff"/>
-            <rect x="46" y="66" width="8" height="${legH}" rx="4" fill="${color}"/>
-            <rect x="78" y="66" width="8" height="${legH}" rx="4" fill="${color}"/>
-            <path d="M36 54 Q22 44 26 32" stroke="${color}" stroke-width="5" fill="none" stroke-linecap="round"/>
-          ` : `
-            <rect x="${70 - bodyW / 2}" y="46" width="${bodyW}" height="${bodyH + 8}" rx="12" fill="${color}"/>
-            <circle cx="70" cy="34" r="${puppy ? 15 : 17}" fill="${color}"/>
-            <polygon points="54,24 46,10 60,20" fill="${color}"/>
-            <polygon points="86,24 94,10 80,20" fill="${color}"/>
-            <circle cx="63" cy="32" r="2.3" fill="#fff"/>
-            <circle cx="77" cy="32" r="2.3" fill="#fff"/>
-            <rect x="54" y="72" width="10" height="${legH}" rx="4" fill="${color}"/>
-            <rect x="76" y="72" width="10" height="${legH}" rx="4" fill="${color}"/>
-          `}
-        </svg>`;
-    }
-
-    const grid = document.getElementById("grid");
+    const grid = document.getElementById("dogGrid");
     const searchInput = document.getElementById("searchInput");
     const countryFilter = document.getElementById("countryFilter");
     const climateFilter = document.getElementById("climateFilter");
-    const metaBar = document.getElementById("metaBar");
-    const modal = document.getElementById("modal");
-    const modalContent = document.getElementById("modalContent");
+    const statusBar = document.getElementById("statusBar");
+    const modal = document.getElementById("dogModal");
+    const modalBody = document.getElementById("modalBody");
 
-    [...new Set(DOGS.map(d => d.origin))].sort().forEach(c => {
+    [...new Set(DOGS.map(d => d.origin))].sort().forEach(country => {
       const opt = document.createElement("option");
-      opt.value = c;
-      opt.textContent = c;
+      opt.value = country;
+      opt.textContent = country;
       countryFilter.appendChild(opt);
     });
 
-    function render() {
+    function renderDogs() {
       const q = searchInput.value.trim().toLowerCase();
       const country = countryFilter.value;
       const climate = climateFilter.value;
 
-      const list = DOGS.filter(d =>
-        (!q || d.name.toLowerCase().includes(q) || d.origin.toLowerCase().includes(q)) &&
-        (country === "all" || d.origin === country) &&
-        (climate === "all" || d.climate === climate)
-      );
+      const filtered = DOGS.filter(d => {
+        const matchQuery = !q ||
+          d.name.toLowerCase().includes(q) ||
+          d.origin.toLowerCase().includes(q) ||
+          d.lineage.toLowerCase().includes(q);
+        const matchCountry = country === "all" || d.origin === country;
+        const matchClimate = climate === "all" || d.climate === climate;
+        return matchQuery && matchCountry && matchClimate;
+      });
 
-      metaBar.textContent = `පෙන්වන වර්ග: ${list.length} / ${DOGS.length}`;
-      grid.innerHTML = list.length ? "" : "<p>ගැලපෙන ප්‍රතිඵල නැත.</p>";
+      statusBar.textContent = `පෙන්වන ෆයිල්: ${filtered.length} / ${DOGS.length}`;
+      grid.innerHTML = filtered.length ? "" : `<div class="empty">ගැලපෙන බලු වර්ගයක් හමු නොවීය.</div>`;
 
-      list.forEach(dog => {
+      filtered.forEach((dog, index) => {
         const card = document.createElement("article");
-        card.className = "card";
+        card.className = "dog-card";
         card.innerHTML = `
-          <div class="card-top">
-            ${svg2D("adult-front", dog.color)}
-            <div>
-              <h3>${dog.name}</h3>
-              <div class="country">රට: ${dog.origin}</div>
-            </div>
+          <div class="card-head">
+            <span class="file-no">#${String(index + 1).padStart(2, "0")}</span>
+            <span class="pill climate">${dog.climate}</span>
           </div>
-          <div class="tags">
-            <span class="tag climate">${dog.climate}</span>
-            <span class="tag">${dog.lifespan}</span>
-          </div>
+          <h3>${dog.name}</h3>
+          <p class="origin">රට: <strong>${dog.origin}</strong></p>
+          <p class="meta">ආයු කාලය: ${dog.lifespan}</p>
+          <p class="meta">පාටවල්: ${dog.colors}</p>
+          <span class="open-hint">විස්තර ෆයිලය විවෘත කරන්න →</span>
         `;
         card.addEventListener("click", () => openModal(dog));
         grid.appendChild(card);
@@ -378,25 +227,54 @@
     }
 
     function openModal(dog) {
-      modalContent.innerHTML = `
-        <h2>${dog.name}</h2>
-        <p style="color:var(--muted)">මූලාරම්භය: ${dog.origin} • දේශගුණය: ${dog.climate} • ආයු කාලය: ${dog.lifespan}</p>
-        <a class="wiki-link" href="${dog.wiki}" target="_blank" rel="noopener">Wikipedia ඡායාරූප සහ විස්තර ↗</a>
-
-        <div class="views">
-          <div class="view-card">${svg2D("puppy-front", dog.color)}<p>කුඩා කාලය — ඉදිරිපස</p></div>
-          <div class="view-card">${svg2D("puppy-side", dog.color)}<p>කුඩා කාලය — පැති පෙනුම</p></div>
-          <div class="view-card">${svg2D("adult-front", dog.color)}<p>වැඩුණු පසු — ඉදිරිපස</p></div>
-          <div class="view-card">${svg2D("adult-side", dog.color)}<p>වැඩුණු පසු — පැති පෙනුම</p></div>
+      modalBody.innerHTML = `
+        <div class="modal-top">
+          <span class="pill gold">${dog.lineage}</span>
+          <h2>${dog.name}</h2>
+          <p class="sub">මූලාරම්භක රට: <strong>${dog.origin}</strong> • දේශගුණය: <strong>${dog.climate}</strong> • ආයු කාලය: <strong>${dog.lifespan}</strong></p>
         </div>
 
-        <div class="details">
-          <div class="box"><h4>හදන්න පුළුවන් රටවල්</h4><p>${dog.suitable}</p></div>
-          <div class="box"><h4>අතීතය සහ පරම්පරාව</h4><p><strong>${dog.lineage}:</strong> ${dog.history}</p></div>
-          <div class="box"><h4>පාටවල්</h4><p>${dog.colors}</p></div>
-          <div class="box"><h4>හදන විදිය</h4><p>${dog.care}</p></div>
-          <div class="box"><h4>කන්න බොන්න දෙන විදිය</h4><p>${dog.diet}</p></div>
-        </div>
+        <section class="photo-links">
+          <h3>Wikipedia ඡායාරූප සබැඳි (Click to Open)</h3>
+          <div class="link-grid">
+            <a class="wiki-chip" href="${dog.wiki.main}" target="_blank" rel="noopener">Wikipedia ප්‍රධාන පිටුව ↗</a>
+            <a class="wiki-chip" href="${dog.wiki.puppyFront}" target="_blank" rel="noopener">කුඩා කාලය — ඉදිරිපස ↗</a>
+            <a class="wiki-chip" href="${dog.wiki.puppySide}" target="_blank" rel="noopener">කුඩා කාලය — පැති පෙනුම ↗</a>
+            <a class="wiki-chip" href="${dog.wiki.adultFront}" target="_blank" rel="noopener">වැඩුණු පසු — ඉදිරිපස ↗</a>
+            <a class="wiki-chip" href="${dog.wiki.adultSide}" target="_blank" rel="noopener">වැඩුණු පසු — පැති පෙනුම ↗</a>
+          </div>
+        </section>
+
+        <section class="info-grid">
+          <div class="info-box">
+            <h4>හදන්න පුළුවන් රටවල්</h4>
+            <p>${dog.suitable}</p>
+          </div>
+          <div class="info-box">
+            <h4>අතීතය</h4>
+            <p>${dog.history}</p>
+          </div>
+          <div class="info-box">
+            <h4>පරම්පරාව</h4>
+            <p>${dog.lineage}</p>
+          </div>
+          <div class="info-box">
+            <h4>පාටවල් සහ ආයු කාලය</h4>
+            <p>${dog.colors} • ${dog.lifespan}</p>
+          </div>
+          <div class="info-box">
+            <h4>හදන්න දැනගන්න ඕන දේවල්</h4>
+            <p>${dog.essentials}</p>
+          </div>
+          <div class="info-box">
+            <h4>හදන විදිය</h4>
+            <p>${dog.care}</p>
+          </div>
+          <div class="info-box full">
+            <h4>කන්න බොන්න දෙන්න ඕන විදිය</h4>
+            <p>${dog.diet}</p>
+          </div>
+        </section>
       `;
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
@@ -407,13 +285,14 @@
       modal.setAttribute("aria-hidden", "true");
     }
 
-    searchInput.addEventListener("input", render);
-    countryFilter.addEventListener("change", render);
-    climateFilter.addEventListener("change", render);
-    document.getElementById("closeBtn").addEventListener("click", closeModal);
+    searchInput.addEventListener("input", renderDogs);
+    countryFilter.addEventListener("change", renderDogs);
+    climateFilter.addEventListener("change", renderDogs);
+    document.getElementById("closeModal").addEventListener("click", closeModal);
     modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
-    render();
+    renderDogs();
   </script>
 </body>
 </html>
