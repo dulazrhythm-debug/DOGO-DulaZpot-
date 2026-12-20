@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Dog Encyclopedia | ලෝක සුනඛ විශ්වකෝෂය</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3c72;
+            --secondary: #2a5298;
+            --accent: #e67e22;
+            --bg: #f0f4f8;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans Sinhala', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        header h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+        header p { font-size: 1.05rem; opacity: 0.9; }
+
+        .controls {
+            max-width: 1200px;
+            margin: 1.5rem auto;
+            padding: 1.2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+        .controls input, .controls select {
+            padding: 0.8rem 1rem;
+            border: 1px solid #ccd1d9;
+            border-radius: 8px;
+            font-size: 1rem;
+            min-width: 220px;
+            flex: 1;
+            outline: none;
+        }
+        .controls input:focus, .controls select:focus { border-color: var(--secondary); }
+
+        .stats-bar {
+            max-width: 1200px;
+            margin: 0 auto 1rem;
+            padding: 0 1rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .dog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            padding: 0 1rem;
+        }
+        .dog-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+        .dog-card:hover { transform: translateY(-6px); box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+        .dog-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #e1e8ed;
+        }
+        .dog-card-info { padding: 1rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .dog-card-info h3 { color: var(--primary); font-size: 1.15rem; margin-bottom: 0.4rem; }
+        .badges { margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+        .badge {
+            background: #e8f4fd;
+            color: #0277bd;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .badge.climate { background: #fff3e0; color: #e65100; }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            overflow: auto;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(3px);
+        }
+        .modal-content {
+            background: white;
+            margin: 2% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 92%;
+            max-width: 950px;
+            position: relative;
+            animation: slideDown 0.3s ease;
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .close-btn {
+            position: absolute; right: 20px; top: 15px;
+            font-size: 2rem; cursor: pointer; color: #7f8c8d;
+        }
+        .close-btn:hover { color: #c0392b; }
+
+        .modal-header { border-bottom: 2px solid #ecf0f1; padding-bottom: 1rem; margin-bottom: 1rem; }
+        .modal-header h2 { color: var(--primary); font-size: 1.8rem; }
+        
+        .wiki-btn {
+            display: inline-block;
+            margin-top: 0.8rem;
+            background: #2c3e50;
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        .wiki-btn:hover { background: var(--accent); }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.2rem;
+        }
+        .detail-box {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary);
+        }
+        .detail-box h4 { color: var(--secondary); margin-bottom: 0.4rem; font-size: 1.05rem; }
+
+        /* 2D Anatomy / Visual Views Gallery */
+        .gallery-section { margin-top: 1.5rem; }
+        .gallery-section h3 { color: var(--primary); margin-bottom: 0.8rem; }
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 1rem;
+        }
+        .photo-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.8rem;
+            text-align: center;
+        }
+        .photo-card img, .photo-card svg {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #ffffff;
+        }
+        .photo-card p { font-size: 0.85rem; font-weight: 700; margin-top: 0.5rem; color: #34495e; }
+        .photo-card small { display: block; color: #7f8c8d; font-size: 0.75rem; }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--primary);
+            color: white;
+            font-size: 0.9rem;
+        }
+        #loading { text-align: center; font-size: 1.3rem; padding: 3rem; color: var(--primary); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🐾 ලෝක සුනඛ විශ්වකෝෂය</h1>
+    <p>ස්වයංක්‍රීය Wikipedia ඡායාරූප, 2D පෙනුම් වර්ගීකරණය, රට සහ දේශගුණය අනුව ලෝකයේ බලු වර්ග ගවේෂණය කරන්න</p>
+</header>
+
+<section class="controls">
+    <input type="text" id="searchInput" placeholder="බල්ලාගේ නම සර්ච් කරන්න (උදා: Husky, Shepherd, Pug)...">
+    <select id="countryFilter">
+        <option value="all">සියලුම රටවල් (Country)</option>
+    </select>
+    <select id="climateFilter">
+        <option value="all">සියලුම දේශගුණයන් (Climate)</option>
+        <option value="Cold">සීතල දේශගුණය (Cold)</option>
+        <option value="Moderate">මධ්‍යස්ථ දේශගුණය (Moderate)</option>
+        <option value="Tropical">උෂ්ණ / නිවර්තන (Tropical)</option>
+    </select>
+</section>
+
+<div class="stats-bar" id="statsBar">පූරණය වෙමින් පවතී...</div>
+<div id="loading">🌐 ලෝකයේ බලු වර්ග සහ ඡායාරූප ස්වයංක්‍රීයව ලබාගනිමින් පවතී...</div>
+<main id="dogGrid" class="dog-grid"></main>
+
+<!-- Modal -->
+<div id="dogModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 ලෝක සුනඛ විශ්වකෝෂය | සියලුම දත්ත සහ ඡායාරූප ස්වයංක්‍රීයව සම්බන්ධ කර ඇත.</p>
+</footer>
+
+<script>
+// ප්‍රධාන බලු වර්ග සහ ඒවායේ ස්වයංක්‍රීය දත්ත සැකසුම
+const breedProfiles = {
+    "german shepherd": { country: "Germany", climate: "Moderate", colors: "කළු සහ දුඹුරු, තනි කළු, Sable", life: "9 - 13", lineage: "Herding Group (බැටළු පාලක)", care: "දිනපතා ව්‍යායාම සහ මුල් කාලීන පුහුණුව අවශ්‍යයි.", diet: "ප්‍රෝටීන් බහුල වියළි ආහාර, තම්බාගත් මස්, බත් සහ එළවළු.", history: "1899 ජර්මනියේදී ආරක්ෂාව සහ බැටළුවන් රැකබලා ගැනීමට නිර්මාණය කරන ලදී." },
+    "husky": { country: "Russia / Siberia", climate: "Cold", colors: "කළු/සුදු, අළු/සුදු, රතු/සුදු", life: "12 - 14", lineage: "Working / Sled Group", care: "උෂ්ණත්වයට ඔරොත්තු නොදේ. සීතල පරිසරය සහ වැඩි ව්‍යායාම අවශ්‍යයි.", diet: "මේද හා ප්‍රෝටීන් අධික ආහාර, සැමන් මාළු තෙල්.", history: "සයිබීරියාවේ හිම කරත්ත ඇදීම සඳහා චුක්චි ජනතාව ඇති කරන ලදී." },
+    "retriever": { country: "Scotland / UK", climate: "Moderate", colors: "රන්වන්, කළු, චොකලට්, කහ", life: "10 - 12", lineage: "Sporting / Gun Dog", care: "පවුලට ඉතා හිතකාමීයි. පිහිනීමට සහ සෙල්ලම් කිරීමට කැමතියි.", diet: "සමබර ප්‍රෝටීන් සහ තන්තු අඩංගු ආහාර.", history: "දඩයම් කළ පක්ෂීන් ගෙන ඒමට අභිජනනය කරන ලදී." },
+    "bulldog": { country: "England / France", climate: "Moderate", colors: "සුදු, දුඹුරු, Brindle", life: "8 - 12", lineage: "Non-Sporting / Companion", care: "වැඩි උෂ්ණත්වය හා අධික ව්‍යායාම වලින් වළකින්න.", diet: "තරබාරු නොවන සැහැල්ලු සමබර ආහාර.", history: "අතීතයේ එංගලන්තයේ ගොන් පොර සඳහා භාවිතා කර ඇත." },
+    "poodle": { country: "Germany / France", climate: "Moderate", colors: "සුදු, කළු, දුඹුරු, අළු", life: "12 - 15", lineage: "Water Retriever", care: "ඉතා බුද්ධිමත්. ලොම් නිතර කපා පිරිසිදු කළ යුතුය.", diet: "උසස් තත්ත්වයේ වියළි ආහාර සහ නැවුම් මස්.", history: "වතුරේ දඩයම් සඳහා ජර්මනියේ නිර්මාණය වී ප්‍රංශයේ ජනප්‍රිය විය." },
+    "shiba": { country: "Japan", climate: "Moderate", colors: "රතු, කළු/දුඹුරු, Sesame", life: "13 - 16", lineage: "Spitz Family", care: "පිරිසිදුකමට කැමතියි. ඉවසීමෙන් පුහුණු කළ යුතුය.", diet: "මාළු, බත් සහ මධ්‍යම ප්‍රෝටීන් ආහාර.", history: "ජපානයේ පැරණිතම දඩයම් බලු වර්ගයකි." },
+    "akita": { country: "Japan", climate: "Cold", colors: "සුදු, රතු, Brindle", life: "10 - 13", lineage: "Spitz / Guardian", care: "ඉතා පක්ෂපාතී මුරකරුවෙකි. හොඳින් පුහුණු කළ යුතුය.", diet: "ප්‍රෝටීන් අධික ආහාර.", history: "ජපානයේ රජ පවුල් සහ දඩයම් ආරක්ෂාවට යොදාගෙන ඇත." },
+    "beagle": { country: "England", climate: "Moderate", colors: "ත්‍රිවර්ණ (කළු, සුදු, දුඹුරු)", life: "12 - 15", lineage: "Scent Hound", care: "ඉව කිරීමේ ශක්තිය ඉහළයි. වැටකින් ආරක්ෂිත මිදුලක් සුදුසුයි.", diet: "නියමිත වේලාවට පාලිත ආහාර ප්‍රමාණයක්.", history: "හාවුන් දඩයම් කිරීම සඳහා බ්‍රිතාන්‍යයේ ඇති කරන ලදී." },
+    "chihuahua": { country: "Mexico", climate: "Tropical", colors: "ඕනෑම පැහැයක්", life: "14 - 16", lineage: "Toy Group", care: "සීතලට ඔරොත්තු නොදේ. කුඩා නිවාස වලට ඉතා සුදුසුයි.", diet: "කුඩා කැබලි (Small breed kibble) සහ මෘදු ආහාර.", history: "මෙක්සිකෝවේ පැරණි ටෙචිචි පරම්පරාවෙන් පැවත එයි." },
+    "pug": { country: "China", climate: "Moderate", colors: "Fawn, කළු", life: "12 - 15", lineage: "Toy / Companion", care: "හුස්ම ගැනීමේ අපහසුතා ඇති නොවන්නට සිසිල්ව තබන්න.", diet: "අඩු කැලරි සහිත සමබර ආහාර.", history: "පැරණි චීන අධිරාජ්‍යයන්ගේ සුරතලුන් ලෙස ඇති කරන ලදී." },
+    "ridgeback": { country: "South Africa", climate: "Tropical", colors: "තිරිඟු පැහැය (Wheaten)", life: "10 - 12", lineage: "Hound Group", care: "ශක්තිමත් මුරකරුවෙකි. හොඳ ව්‍යායාම අවශ්‍යයි.", diet: "ප්‍රෝටීන් සහ කැල්සියම් බහුල ආහාර.", history: "අප්‍රිකාවේ සිංහයන්ගෙන් ආරක්ෂා වීමට භාවිතා කර ඇත." },
+    "dachshund": { country: "Germany", climate: "Moderate", colors: "රතු, කළු/දුඹුරු", life: "12 - 16", lineage: "Hound / Badger dog", care: "කොඳු ඇට පෙළ ආරක්ෂා කිරීමට උස් තැන්වලින් පැනීම වළකන්න.", diet: "තරබාරු නොවන සමබර ආහාර.", history: "බැජර් සතුන්ගේ ගුල් වලට රිංගා දඩයම් කිරීමට ඇති කරන ලදී." },
+    "rottweiler": { country: "Germany", climate: "Moderate", colors: "කළු සහ දුඹුරු", life: "9 - 10", lineage: "Working / Guard", care: "වගකීමෙන් යුතුව කුඩා කාලයේ සිටම පුහුණු කළ යුතුය.", diet: "වැඩි ප්‍රෝටීන් සහ සන්ධි ආරක්ෂිත පෝෂ්‍ය පදාර්ථ.", history: "රෝම හමුදාවන් සමඟ ගමන් කළ පැරණි පරම්පරාවකි." },
+    "basenji": { country: "Congo / Africa", climate: "Tropical", colors: "රතු, කළු, ත්‍රිවර්ණ", life: "13 - 14", lineage: "Primitive Hound", care: "උඩුබුරන්නේ නැති (Barkless) බලු වර්ගයකි. ඉතා පිරිසිදුයි.", diet: "නැවුම් මස් සහ සමබර ආහාර.", history: "අප්‍රිකාවේ දඩයම් සඳහා වසර දහස් ගණනක් භාවිතා කර ඇත." }
+};
+
+// 2D SVG රූප සටහන් (කුඩා කාලය / වැඩුණු පසු - ඉදිරිපස හා පැති පෙනුම)
+function get2DSVG(type, color = "#2a5298") {
+    if (type === "puppy-front") {
+        return `<svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="100" fill="#eef4fa" rx="8"/>
+            <ellipse cx="60" cy="70" rx="22" ry="18" fill="${color}"/>
+            <circle cx="60" cy="40" r="20" fill="${color}"/>
+            <ellipse cx="38" cy="36" rx="7" ry="12" fill="${color}" opacity="0.85" transform="rotate(20 38 36)"/>
+            <ellipse cx="82" cy="36" rx="7" ry="12" fill="${color}" opacity="0.85" transform="rotate(-20 82 36)"/>
+            <circle cx="52" cy="38" r="3" fill="#fff"/><circle cx="52" cy="38" r="1.5" fill="#111"/>
+            <circle cx="68" cy="38" r="3" fill="#fff"/><circle cx="68" cy="38" r="1.5" fill="#111"/>
+            <ellipse cx="60" cy="46" rx="4" ry="3" fill="#111"/>
+            <rect x="46" y="80" width="8" height="14" rx="4" fill="${color}"/>
+            <rect x="66" y="80" width="8" height="14" rx="4" fill="${color}"/>
+        </svg>`;
+    }
+    if (type === "puppy-side") {
+        return `<svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="100" fill="#eef4fa" rx="8"/>
+            <ellipse cx="60" cy="65" rx="24" ry="15" fill="${color}"/>
+            <circle cx="80" cy="42" r="15" fill="${color}"/>
+            <ellipse cx="94" cy="45" rx="6" ry="4" fill="#111"/>
+            <ellipse cx="72" cy="32" rx="5" ry="9" fill="${color}" opacity="0.85" transform="rotate(15 72 32)"/>
+            <circle cx="84" cy="39" r="2" fill="#fff"/><circle cx="84" cy="39" r="1" fill="#111"/>
+            <path d="M36 60 Q25 45 30 38" stroke="${color}" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <rect x="44" y="75" width="7" height="16" rx="3" fill="${color}"/>
+            <rect x="70" y="75" width="7" height="16" rx="3" fill="${color}"/>
+        </svg>`;
+    }
+    if (type === "adult-front") {
+        return `<svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="100" fill="#f5f0eb" rx="8"/>
+            <path d="M40 50 L80 50 L75 82 L45 82 Z" fill="${color}"/>
+            <circle cx="60" cy="30" r="17" fill="${color}"/>
+            <polygon points="44,22 36,6 52,16" fill="${color}"/>
+            <polygon points="76,22 84,6 68,16" fill="${color}"/>
+            <circle cx="53" cy="28" r="2.5" fill="#fff"/><circle cx="53" cy="28" r="1.2" fill="#111"/>
+            <circle cx="67" cy="28" r="2.5" fill="#fff"/><circle cx="67" cy="28" r="1.2" fill="#111"/>
+            <ellipse cx="60" cy="36" rx="4" ry="2.5" fill="#111"/>
+            <rect x="45" y="72" width="9" height="24" rx="4" fill="${color}"/>
+            <rect x="66" y="72" width="9" height="24" rx="4" fill="${color}"/>
+        </svg>`;
+    }
+    return `<svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+        <rect width="120" height="100" fill="#f5f0eb" rx="8"/>
+        <ellipse cx="58" cy="54" rx="30" ry="15" fill="${color}"/>
+        <circle cx="88" cy="32" r="12" fill="${color}"/>
+        <ellipse cx="102" cy="34" rx="7" ry="4" fill="${color}"/>
+        <circle cx="107" cy="33" r="2.5" fill="#111"/>
+        <polygon points="82,22 76,8 88,20" fill="${color}"/>
+        <circle cx="91" cy="29" r="1.8" fill="#fff"/><circle cx="91" cy="29" r="1" fill="#111"/>
+        <path d="M28 50 Q12 40 16 25" stroke="${color}" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <rect x="34" y="64" width="7" height="28" rx="3" fill="${color}"/>
+        <rect x="74" y="64" width="7" height="28" rx="3" fill="${color}"/>
+    </svg>`;
+}
+
+let allDogs = [];
+
+function getBreedInfo(rawName) {
+    const lower = rawName.toLowerCase();
+    for (const key in breedProfiles) {
+        if (lower.includes(key)) return breedProfiles[key];
+    }
+    // අනෙකුත් සියලුම වර්ග සඳහා සාමාන්‍ය විස්තර ස්වයංක්‍රීයව ලබා දීම
+    return {
+        country: "International",
+        climate: "Moderate",
+        colors: "වර්ගය අනුව විවිධ වර්ණ (දුඹුරු, කළු, සුදු, අළු)",
+        life: "10 - 14",
+        lineage: "Domestic Dog Breed (Canis lupus familiaris)",
+        care: "දිනපතා ව්‍යායාම, පිරිසිදු නවාතැන් සහ ආදරය/පුහුණුව ලබා දෙන්න.",
+        diet: "ප්‍රෝටීන් බහුල උසස් තත්ත්වයේ සුනඛ ආහාර, නැවුම් මස් සහ පිරිසිදු ජලය.",
+        history: "මෙම සුනඛ වර්ගය පිළිබඳ සම්පූර්ණ ඉතිහාසය සහ විශේෂතා ඉහත Wikipedia බොත්තමෙන් කියවිය හැක."
+    };
+}
+
+function formatName(name) {
+    return name.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+}
+
+function getWikiLink(name) {
+    return `https://en.wikipedia.org/wiki/${encodeURIComponent(name.replace(/ /g, '_'))}`;
+}
+
+async function loadAllBreeds() {
+    try {
+        // Dog CEO API එකෙන් ලෝකයේ ප්‍රධාන බලු වර්ග සියල්ල ලබාගැනීම
+        const res = await fetch('https://dog.ceo/api/breeds/list/all');
+        const data = await res.json();
+        const breedNames = Object.keys(data.message);
+
+        // Sri Lankan Sinhala Hound එකත් අනිවාර්යයෙන් එකතු කරමු
+        const customSriLankan = {
+            id: "sinhala-hound",
+            name: "Sinhala Hound (සිංහල සුනඛයා)",
+            rawName: "Sinhala Hound",
+            image: "https://images.unsplash.com/photo-1544568100-847a948585b9?w=500",
+            country: "Sri Lanka",
+            climate: "Tropical",
+            colors: "දුඹුරු, කළු, සුදු, මිශ්‍ර",
+            life: "12 - 15",
+            lineage: "Indigenous / Pariah Hound",
+            care: "රෝග වලට ඔරොත්තු දීමේ ඉහළ හැකියාවක් ඇත. නඩත්තු කිරීම ඉතා පහසුයි.",
+            diet: "සාමාන්‍ය ගෙදර පිසින ආහාර (ලුණු/මිරිස් රහිතව) හෝ වියළි ආහාර.",
+            history: "වසර දහස් ගණනක සිට ශ්‍රී ලංකාවේ ජීවත් වන දේශීය සුනඛ පරම්පරාවයි.",
+            wiki: "https://en.wikipedia.org/wiki/Sinhala_Hound"
+        };
+
+        allDogs = [customSriLankan];
+
+        // සෑම බලු වර්ගයකම මූලික ඡායාරූපය ස්වයංක්‍රීයව ලබාගැනීම
+        const fetchPromises = breedNames.map(async (breed) => {
+            try {
+                const imgRes = await fetch(`https://dog.ceo/api/breed/${breed}/images/random`);
+                const imgData = await imgRes.json();
+                const info = getBreedInfo(breed);
+                const formatted = formatName(breed);
+                return {
+                    id: breed,
+                    name: formatted,
+                    rawName: formatted,
+                    image: imgData.message,
+                    country: info.country,
+                    climate: info.climate,
+                    colors: info.colors,
+                    life: info.life,
+                    lineage: info.lineage,
+                    care: info.care,
+                    diet: info.diet,
+                    history: info.history,
+                    wiki: getWikiLink(formatted)
+                };
+            } catch (e) {
+                return null;
+            }
+        });
+
+        const results = await Promise.all(fetchPromises);
+        allDogs = allDogs.concat(results.filter(Boolean));
+
+        populateCountryFilter();
+        document.getElementById('loading').style.display = 'none';
+        renderDogs(allDogs);
+    } catch (err) {
+        document.getElementById('loading').innerText = "දත්ත ලබාගැනීමේදී දෝෂයක් ඇතිවිය. අන්තර්ජාල සබඳතාව පරීක්ෂා කරන්න.";
+    }
+}
+
+function populateCountryFilter() {
+    const select = document.getElementById('countryFilter');
+    const countries = [...new Set(allDogs.map(d => d.country))].sort();
+    countries.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        select.appendChild(opt);
+    });
+}
+
+function renderDogs(list) {
+    const grid = document.getElementById('dogGrid');
+    const stats = document.getElementById('statsBar');
+    grid.innerHTML = '';
+    stats.textContent = `පෙන්වන මුළු බලු වර්ග ගණන: ${list.length}`;
+
+    if (list.length === 0) {
+        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; font-size:1.2rem;">ඔබ සෙවූ වර්ගය හමු නොවීය.</p>';
+        return;
+    }
+
+    list.forEach(dog => {
+        const card = document.createElement('div');
+        card.className = 'dog-card';
+        card.innerHTML = `
+            <img src="${dog.image}" alt="${dog.name}" loading="lazy">
+            <div class="dog-card-info">
+                <div>
+                    <h3>${dog.name}</h3>
+                    <p style="font-size:0.9rem; color:#555;"><strong>රට:</strong> ${dog.country}</p>
+                </div>
+                <div class="badges">
+                    <span class="badge climate">${dog.climate}</span>
+                    <span class="badge">ආයු කාලය: ${dog.life} අවු.</span>
+                </div>
+            </div>
+        `;
+        card.onclick = () => openModal(dog);
+        grid.appendChild(card);
+    });
+}
+
+function filterDogs() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const country = document.getElementById('countryFilter').value;
+    const climate = document.getElementById('climateFilter').value;
+
+    const filtered = allDogs.filter(d => {
+        const matchQ = d.name.toLowerCase().includes(q) || d.country.toLowerCase().includes(q);
+        const matchC = country === 'all' || d.country === country;
+        const matchCl = climate === 'all' || d.climate === climate;
+        return matchQ && matchC && matchCl;
+    });
+    renderDogs(filtered);
+}
+
+function openModal(dog) {
+    const body = document.getElementById('modalBody');
+    const climateColor = dog.climate === "Cold" ? "#34495e" : (dog.climate === "Tropical" ? "#d35400" : "#2a5298");
+
+    body.innerHTML = `
+        <div class="modal-header">
+            <h2>${dog.name}</h2>
+            <p><strong>මූලාරම්භක රට:</strong> ${dog.country} | <strong>දේශගුණය:</strong> ${dog.climate} | <strong>ආයු කාලය:</strong> අවුරුදු ${dog.life}</p>
+            <a href="${dog.wiki}" target="_blank" class="wiki-btn">📖 Wikipedia හි සම්පූර්ණ විස්තර හා තවත් ඡායාරූප බලන්න ↗</a>
+        </div>
+
+        <div class="gallery-section">
+            <h3>📸 ඡායාරූප සහ 2D පෙනුම් වර්ගීකරණය</h3>
+            <div class="photo-grid">
+                <div class="photo-card">
+                    <img src="${dog.image}" alt="${dog.name}">
+                    <p>සැබෑ ඡායාරූපය</p>
+                    <small>(Click කර Wikipedia බලන්න)</small>
+                </div>
+                <div class="photo-card">
+                    ${get2DSVG('puppy-front', climateColor)}
+                    <p>කුඩා කාලය - ඉදිරිපස</p>
+                    <small>(2D Puppy Front View)</small>
+                </div>
+                <div class="photo-card">
+                    ${get2DSVG('puppy-side', climateColor)}
+                    <p>කුඩා කාලය - පැති පෙනුම</p>
+                    <small>(2D Puppy Side View)</small>
+                </div>
+                <div class="photo-card">
+                    ${get2DSVG('adult-front', climateColor)}
+                    <p>වැඩුණු පසු - ඉදිරිපස</p>
+                    <small>(2D Adult Front View)</small>
+                </div>
+                <div class="photo-card">
+                    ${get2DSVG('adult-side', climateColor)}
+                    <p>වැඩුණු පසු - පැති පෙනුම</p>
+                    <small>(2D Adult Side View)</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-box">
+                <h4>📜 අතීතය සහ පරම්පරාව</h4>
+                <p><strong>පරම්පරාව:</strong> ${dog.lineage}</p>
+                <p>${dog.history}</p>
+            </div>
+            <div class="detail-box">
+                <h4>🎨 වර්ණ සහ රටවල්</h4>
+                <p><strong>වර්ණ:</strong> ${dog.colors}</p>
+                <p><strong>හදන්න පුළුවන් පරිසරය:</strong> ${dog.climate === 'Cold' ? 'සීතල දේශගුණයක් ඇති රටවල් / ප්‍රදේශ' : (dog.climate === 'Tropical' ? 'ශ්‍රී ලංකාව වැනි උෂ්ණ රටවල්' : 'බොහෝ රටවල මධ්‍යස්ථ දේශගුණයට සුදුසුයි')}</p>
+            </div>
+            <div class="detail-box">
+                <h4>🛠️ හදන විදිය සහ රැකබලා ගැනීම</h4>
+                <p>${dog.care}</p>
+            </div>
+            <div class="detail-box">
+                <h4>🍖 කන්න බොන්න දෙන්න ඕන විදිය</h4>
+                <p>${dog.diet}</p>
+            </div>
+        </div>
+    `;
+    document.getElementById('dogModal').style.display = 'block';
+}
+
+document.getElementById('searchInput').addEventListener('input', filterDogs);
+document.getElementById('countryFilter').addEventListener('change', filterDogs);
+document.getElementById('climateFilter').addEventListener('change', filterDogs);
+
+document.querySelector('.close-btn').onclick = () => {
+    document.getElementById('dogModal').style.display = 'none';
+};
+window.onclick = (e) => {
+    if (e.target === document.getElementById('dogModal')) {
+        document.getElementById('dogModal').style.display = 'none';
+    }
+};
+
+loadAllBreeds();
+</script>
+</body>
+</html>
