@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DOGO DulaZpot — World Dog Encyclopedia</title>
+  <title>DOGO DulaZpot</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -11,21 +11,19 @@
     <div class="hero-inner">
       <span class="eyebrow">GLOBAL CANINE ARCHIVE</span>
       <h1>DOGO DulaZpot</h1>
-      <p>ලෝකයේ බලු වර්ග — නමින්, රටින් හෝ දේශගුණයෙන් සොයන්න. ඡායාරූප සඳහා Wikipedia සබැඳි; සියලුම විස්තර මෙහිම.</p>
+      <p>ලෝකයේ බලු වර්ග — නමින්, රටින් හෝ දේශගුණයෙන් සොයන්න.</p>
     </div>
   </header>
 
-  <section class="toolbar" aria-label="Filters">
+  <section class="toolbar">
     <div class="toolbar-inner">
-      <input id="searchInput" type="search" placeholder="නම සර්ච් කරන්න (උදා: Husky, Sinhala Hound)..." />
-      <select id="countryFilter">
-        <option value="all">සියලුම රටවල්</option>
-      </select>
+      <input id="searchInput" type="search" placeholder="නම සර්ච් කරන්න..." />
+      <select id="countryFilter"><option value="all">සියලුම රටවල්</option></select>
       <select id="climateFilter">
         <option value="all">සියලුම දේශගුණයන්</option>
-        <option value="Cold">සීතල (Cold)</option>
-        <option value="Moderate">මධ්‍යස්ථ (Moderate)</option>
-        <option value="Tropical">නිවර්තන / උෂ්ණ (Tropical)</option>
+        <option value="Cold">Cold</option>
+        <option value="Moderate">Moderate</option>
+        <option value="Tropical">Tropical</option>
       </select>
     </div>
   </section>
@@ -34,143 +32,55 @@
   <main class="grid" id="dogGrid"></main>
 
   <div class="modal" id="dogModal" aria-hidden="true">
-    <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-card">
       <button class="close-btn" id="closeModal" aria-label="Close">&times;</button>
       <div id="modalBody"></div>
     </div>
   </div>
 
-  <footer class="footer">
-    <p>DOGO DulaZpot • සියලුම ඡායාරූප සබැඳි Wikipedia වෙත යොමු කෙරේ</p>
-  </footer>
-
   <script>
     const DOGS = [
       {
-        id: "sinhala-hound",
         name: "Sinhala Hound (සිංහල සුනඛයා)",
         origin: "Sri Lanka",
-        suitable: "ශ්‍රී ලංකාව සහ උෂ්ණ/නිවර්තන රටවල්",
         climate: "Tropical",
         lifespan: "12 - 15 අවුරුදු",
         colors: "දුඹුරු, කළු, සුදු, මිශ්‍ර",
         lineage: "Indigenous / Pariah Hound",
-        history: "ශ්‍රී ලංකාවේ දේශීය සුනඛ පරම්පරාවකි; ස්වභාවික ඔරොත්තු දීම ඉහළයි.",
-        essentials: "නිතිපතා එන්නත්, පරපෝෂිත පාලනය සහ ආරක්ෂිත මිදුලක්.",
-        care: "නඩත්තු කිරීම පහසුයි; සතියකට වරක් ලොම් පිරිසිදු කරන්න.",
-        diet: "ලුණු/මිරිස් රහිත බත්, මස් හෝ මාළු, එළවළු හෝ සුනඛ ආහාර සහ පිරිසිදු ජලය.",
-        wiki: {
-          main: "https://en.wikipedia.org/wiki/Sinhala_Hound",
-          puppyFront: "https://commons.wikimedia.org/wiki/Special:Search?search=Sinhala+Hound+puppy+front",
-          puppySide: "https://commons.wikimedia.org/wiki/Special:Search?search=Sinhala+Hound+puppy+side",
-          adultFront: "https://commons.wikimedia.org/wiki/Special:Search?search=Sinhala+Hound+front",
-          adultSide: "https://commons.wikimedia.org/wiki/Special:Search?search=Sinhala+Hound+profile"
-        }
+        suitable: "ශ්‍රී ලංකාව සහ නිවර්තන රටවල්",
+        history: "ශ්‍රී ලංකාවේ දේශීය සුනඛ පරම්පරාවකි.",
+        essentials: "නිතිපතා එන්නත් සහ ආරක්ෂිත මිදුලක්.",
+        care: "නඩත්තු කිරීම පහසුයි; සතියකට වරක් පිරිසිදු කරන්න.",
+        diet: "ලුණු/මිරිස් රහිත බත්, මස් හෝ මාළු, එළවළු, ජලය.",
+        wiki: "https://en.wikipedia.org/wiki/Sinhala_Hound"
       },
       {
-        id: "german-shepherd",
         name: "German Shepherd",
         origin: "Germany",
-        suitable: "මධ්‍යස්ථ සහ සිසිල් පරිසර ඇති රටවල්",
         climate: "Moderate",
         lifespan: "9 - 13 අවුරුදු",
-        colors: "කළු/දුඹුරු, තනි කළු, Sable",
+        colors: "කළු/දුඹුරු, කළු, Sable",
         lineage: "Herding Group",
-        history: "1899 ජර්මනියේදී ආරක්ෂාව සහ පාලනය සඳහා අභිජනනය කරන ලදී.",
-        essentials: "Hip/elbow health checks, මානසික ක්‍රියාකාරකම් සහ ස්ථිර නායකත්වය.",
-        care: "දිනපතා ව්‍යායාම, මුල් socialization සහ ලොම් පීරීම අවශ්‍යයි.",
-        diet: "ප්‍රෝටීන් බහුල kibble, තම්බාගත් මස්, එළවළු.",
-        wiki: {
-          main: "https://en.wikipedia.org/wiki/German_Shepherd",
-          puppyFront: "https://commons.wikimedia.org/wiki/Special:Search?search=German+Shepherd+puppy+front",
-          puppySide: "https://commons.wikimedia.org/wiki/Special:Search?search=German+Shepherd+puppy+side",
-          adultFront: "https://commons.wikimedia.org/wiki/Special:Search?search=German+Shepherd+front",
-          adultSide: "https://commons.wikimedia.org/wiki/Special:Search?search=German+Shepherd+profile"
-        }
+        suitable: "මධ්‍යස්ථ සහ සිසිල් රටවල්",
+        history: "1899 ජර්මනියේදී ආරක්ෂාව සහ පාලනය සඳහා ඇති කරන ලදී.",
+        essentials: "Hip/elbow checks සහ මුල් පුහුණුව.",
+        care: "දිනපතා ව්‍යායාම සහ grooming.",
+        diet: "ප්‍රෝටීන් බහුල ආහාර සහ ජලය.",
+        wiki: "https://en.wikipedia.org/wiki/German_Shepherd"
       },
       {
-        id: "siberian-husky",
         name: "Siberian Husky",
         origin: "Russia / Siberia",
-        suitable: "සීතල දේශගුණයක් ඇති රටවල්",
         climate: "Cold",
         lifespan: "12 - 14 අවුරුදු",
         colors: "කළු/සුදු, අළු/සුදු, රතු/සුදු",
-        lineage: "Working / Sled Group",
-        history: "සයිබීරියාවේ හිම මත කරත්ත ඇදීම සඳහා භාවිතා කර ඇත.",
-        essentials: "උස වැට (escape artist නිසා), සිසිල් සෙවණ සහ දිගු ඇවිදීම්.",
-        care: "අධික උෂ්ණත්වයට අපහසුයි; shedding කාලයේ වැඩි grooming අවශ්‍යයි.",
-        diet: "සමබර මේද හා ප්‍රෝටීන් ආහාර, සැමන් තෙල්.",
-        wiki: {
-          main: "https://en.wikipedia.org/wiki/Siberian_Husky",
-          puppyFront: "https://commons.wikimedia.org/wiki/Special:Search?search=Siberian+Husky+puppy+front",
-          puppySide: "https://commons.wikimedia.org/wiki/Special:Search?search=Siberian+Husky+puppy+side",
-          adultFront: "https://commons.wikimedia.org/wiki/Special:Search?search=Siberian+Husky+front",
-          adultSide: "https://commons.wikimedia.org/wiki/Special:Search?search=Siberian+Husky+profile"
-        }
-      },
-      {
-        id: "shiba-inu",
-        name: "Shiba Inu",
-        origin: "Japan",
-        suitable: "මධ්‍යස්ථ දේශගුණයක් ඇති රටවල්",
-        climate: "Moderate",
-        lifespan: "13 - 16 අවුරුදු",
-        colors: "රතු, Sesame, කළු/දුඹුරු",
-        lineage: "Spitz Group",
-        history: "ජපානයේ පැරණි දඩයම් බලු වර්ගයකි.",
-        essentials: "Leash training, ඉවසීම සහ පිරිසිදු පරිසරයක්.",
-        care: "පිරිසිදුකමට කැමතියි; ස්වාධීන ගති ඇති නිසා ක්‍රමානුකූල පුහුණුව අවශ්‍යයි.",
-        diet: "පාලිත ප්‍රමාණයේ සමබර ආහාර (තරබාරුකම වළක්වන්න).",
-        wiki: {
-          main: "https://en.wikipedia.org/wiki/Shiba_Inu",
-          puppyFront: "https://commons.wikimedia.org/wiki/Special:Search?search=Shiba+Inu+puppy+front",
-          puppySide: "https://commons.wikimedia.org/wiki/Special:Search?search=Shiba+Inu+puppy+side",
-          adultFront: "https://commons.wikimedia.org/wiki/Special:Search?search=Shiba+Inu+front",
-          adultSide: "https://commons.wikimedia.org/wiki/Special:Search?search=Shiba+Inu+profile"
-        }
-      },
-      {
-        id: "golden-retriever",
-        name: "Golden Retriever",
-        origin: "Scotland",
-        suitable: "මධ්‍යස්ථ දේශගුණයක් ඇති රටවල්",
-        climate: "Moderate",
-        lifespan: "10 - 12 අවුරුදු",
-        colors: "රන්වන්, ලා කහ",
-        lineage: "Sporting / Retriever",
-        history: "දඩයම් කළ පක්ෂීන් ගෙන ඒම සඳහා ස්කොට්ලන්තයේදී ඇති කරන ලදී.",
-        essentials: "පවුලේ සමීප බව, ක්‍රීඩා/පිහිනුම් සහ සමබර පෝෂණය.",
-        care: "ඉතා හිතකාමීයි; නිතිපතා grooming සහ ව්‍යායාම අවශ්‍යයි.",
-        diet: "සමබර ප්‍රෝටීන් සහ තන්තු අඩංගු ආහාර.",
-        wiki: {
-          main: "https://en.wikipedia.org/wiki/Golden_Retriever",
-          puppyFront: "https://commons.wikimedia.org/wiki/Special:Search?search=Golden+Retriever+puppy+front",
-          puppySide: "https://commons.wikimedia.org/wiki/Special:Search?search=Golden+Retriever+puppy+side",
-          adultFront: "https://commons.wikimedia.org/wiki/Special:Search?search=Golden+Retriever+front",
-          adultSide: "https://commons.wikimedia.org/wiki/Special:Search?search=Golden+Retriever+profile"
-        }
-      },
-      {
-        id: "rhodesian-ridgeback",
-        name: "Rhodesian Ridgeback",
-        origin: "South Africa",
-        suitable: "උෂ්ණ / නිවර්තන සහ මධ්‍යස්ථ රටවල්",
-        climate: "Tropical",
-        lifespan: "10 - 12 අවුරුදු",
-        colors: "Wheaten / Light to Red Wheaten",
-        lineage: "Hound Group",
-        history: "දකුණු අප්‍රිකාවේ දඩයම් සහ ආරක්ෂාව සඳහා භාවිතා කර ඇත.",
-        essentials: "විශාල ඉඩකඩ, ශක්තිමත් වැට සහ මුල් පුහුණුව.",
-        care: "ශක්තිමත් ව්‍යායාම සහ ස්ථිර පුහුණුව අවශ්‍යයි.",
-        diet: "ප්‍රෝටීන් බහුල සමබර ආහාර.",
-        wiki: {
-          main: "https://en.wikipedia.org/wiki/Rhodesian_Ridgeback",
-          puppyFront: "https://commons.wikimedia.org/wiki/Special:Search?search=Rhodesian+Ridgeback+puppy+front",
-          puppySide: "https://commons.wikimedia.org/wiki/Special:Search?search=Rhodesian+Ridgeback+puppy+side",
-          adultFront: "https://commons.wikimedia.org/wiki/Special:Search?search=Rhodesian+Ridgeback+front",
-          adultSide: "https://commons.wikimedia.org/wiki/Special:Search?search=Rhodesian+Ridgeback+profile"
-        }
+        lineage: "Working Group",
+        suitable: "සීතල දේශගුණයක් ඇති රටවල්",
+        history: "හිම මත කරත්ත ඇදීම සඳහා භාවිතා කර ඇත.",
+        essentials: "උස වැට සහ සිසිල් සෙවණ.",
+        care: "අධික උෂ්ණත්වයට අපහසුයි; වැඩි ඇවිදීම් අවශ්‍යයි.",
+        diet: "සමබර මේද හා ප්‍රෝටීන් ආහාර.",
+        wiki: "https://en.wikipedia.org/wiki/Siberian_Husky"
       }
     ];
 
@@ -182,117 +92,68 @@
     const modal = document.getElementById("dogModal");
     const modalBody = document.getElementById("modalBody");
 
-    [...new Set(DOGS.map(d => d.origin))].sort().forEach(country => {
-      const opt = document.createElement("option");
-      opt.value = country;
-      opt.textContent = country;
-      countryFilter.appendChild(opt);
+    [...new Set(DOGS.map(d => d.origin))].sort().forEach(c => {
+      const o = document.createElement("option");
+      o.value = c;
+      o.textContent = c;
+      countryFilter.appendChild(o);
     });
 
-    function renderDogs() {
+    function render() {
       const q = searchInput.value.trim().toLowerCase();
-      const country = countryFilter.value;
-      const climate = climateFilter.value;
-
-      const filtered = DOGS.filter(d => {
-        const matchQuery = !q ||
-          d.name.toLowerCase().includes(q) ||
-          d.origin.toLowerCase().includes(q) ||
-          d.lineage.toLowerCase().includes(q);
-        const matchCountry = country === "all" || d.origin === country;
-        const matchClimate = climate === "all" || d.climate === climate;
-        return matchQuery && matchCountry && matchClimate;
-      });
-
-      statusBar.textContent = `පෙන්වන ෆයිල්: ${filtered.length} / ${DOGS.length}`;
-      grid.innerHTML = filtered.length ? "" : `<div class="empty">ගැලපෙන බලු වර්ගයක් හමු නොවීය.</div>`;
-
-      filtered.forEach((dog, index) => {
+      const c = countryFilter.value;
+      const cl = climateFilter.value;
+      const list = DOGS.filter(d =>
+        (!q || d.name.toLowerCase().includes(q) || d.origin.toLowerCase().includes(q)) &&
+        (c === "all" || d.origin === c) &&
+        (cl === "all" || d.climate === cl)
+      );
+      statusBar.textContent = `පෙන්වන ෆයිල්: ${list.length} / ${DOGS.length}`;
+      grid.innerHTML = "";
+      list.forEach((dog, i) => {
         const card = document.createElement("article");
         card.className = "dog-card";
         card.innerHTML = `
-          <div class="card-head">
-            <span class="file-no">#${String(index + 1).padStart(2, "0")}</span>
-            <span class="pill climate">${dog.climate}</span>
-          </div>
+          <div class="card-head"><span class="file-no">#${i + 1}</span><span class="pill climate">${dog.climate}</span></div>
           <h3>${dog.name}</h3>
           <p class="origin">රට: <strong>${dog.origin}</strong></p>
           <p class="meta">ආයු කාලය: ${dog.lifespan}</p>
           <p class="meta">පාටවල්: ${dog.colors}</p>
-          <span class="open-hint">විස්තර ෆයිලය විවෘත කරන්න →</span>
+          <span class="open-hint">විස්තර විවෘත කරන්න →</span>
         `;
-        card.addEventListener("click", () => openModal(dog));
+        card.onclick = () => {
+          modalBody.innerHTML = `
+            <span class="pill climate">${dog.lineage}</span>
+            <h2 style="margin-top:0.5rem">${dog.name}</h2>
+            <p class="meta">${dog.origin} • ${dog.climate} • ${dog.lifespan}</p>
+            <div class="photo-links">
+              <h3>Wikipedia ඡායාරූප සබැඳි</h3>
+              <div class="link-grid">
+                <a class="wiki-chip" href="${dog.wiki}" target="_blank" rel="noopener">Wikipedia Main ↗</a>
+                <a class="wiki-chip" href="https://commons.wikimedia.org/wiki/Special:Search?search=${encodeURIComponent(dog.name + ' puppy')}" target="_blank" rel="noopener">කුඩා කාලය ↗</a>
+                <a class="wiki-chip" href="https://commons.wikimedia.org/wiki/Special:Search?search=${encodeURIComponent(dog.name + ' profile')}" target="_blank" rel="noopener">පැති පෙනුම ↗</a>
+              </div>
+            </div>
+            <div class="info-grid">
+              <div class="info-box"><h4>හදන්න පුළුවන් රටවල්</h4><p>${dog.suitable}</p></div>
+              <div class="info-box"><h4>අතීතය</h4><p>${dog.history}</p></div>
+              <div class="info-box"><h4>හදන්න දැනගන්න ඕන දේවල්</h4><p>${dog.essentials}</p></div>
+              <div class="info-box"><h4>හදන විදිය</h4><p>${dog.care}</p></div>
+              <div class="info-box full"><h4>කන්න බොන්න දෙන්න ඕන විදිය</h4><p>${dog.diet}</p></div>
+            </div>
+          `;
+          modal.classList.add("open");
+        };
         grid.appendChild(card);
       });
     }
 
-    function openModal(dog) {
-      modalBody.innerHTML = `
-        <div class="modal-top">
-          <span class="pill gold">${dog.lineage}</span>
-          <h2>${dog.name}</h2>
-          <p class="sub">මූලාරම්භක රට: <strong>${dog.origin}</strong> • දේශගුණය: <strong>${dog.climate}</strong> • ආයු කාලය: <strong>${dog.lifespan}</strong></p>
-        </div>
-
-        <section class="photo-links">
-          <h3>Wikipedia ඡායාරූප සබැඳි (Click to Open)</h3>
-          <div class="link-grid">
-            <a class="wiki-chip" href="${dog.wiki.main}" target="_blank" rel="noopener">Wikipedia ප්‍රධාන පිටුව ↗</a>
-            <a class="wiki-chip" href="${dog.wiki.puppyFront}" target="_blank" rel="noopener">කුඩා කාලය — ඉදිරිපස ↗</a>
-            <a class="wiki-chip" href="${dog.wiki.puppySide}" target="_blank" rel="noopener">කුඩා කාලය — පැති පෙනුම ↗</a>
-            <a class="wiki-chip" href="${dog.wiki.adultFront}" target="_blank" rel="noopener">වැඩුණු පසු — ඉදිරිපස ↗</a>
-            <a class="wiki-chip" href="${dog.wiki.adultSide}" target="_blank" rel="noopener">වැඩුණු පසු — පැති පෙනුම ↗</a>
-          </div>
-        </section>
-
-        <section class="info-grid">
-          <div class="info-box">
-            <h4>හදන්න පුළුවන් රටවල්</h4>
-            <p>${dog.suitable}</p>
-          </div>
-          <div class="info-box">
-            <h4>අතීතය</h4>
-            <p>${dog.history}</p>
-          </div>
-          <div class="info-box">
-            <h4>පරම්පරාව</h4>
-            <p>${dog.lineage}</p>
-          </div>
-          <div class="info-box">
-            <h4>පාටවල් සහ ආයු කාලය</h4>
-            <p>${dog.colors} • ${dog.lifespan}</p>
-          </div>
-          <div class="info-box">
-            <h4>හදන්න දැනගන්න ඕන දේවල්</h4>
-            <p>${dog.essentials}</p>
-          </div>
-          <div class="info-box">
-            <h4>හදන විදිය</h4>
-            <p>${dog.care}</p>
-          </div>
-          <div class="info-box full">
-            <h4>කන්න බොන්න දෙන්න ඕන විදිය</h4>
-            <p>${dog.diet}</p>
-          </div>
-        </section>
-      `;
-      modal.classList.add("open");
-      modal.setAttribute("aria-hidden", "false");
-    }
-
-    function closeModal() {
-      modal.classList.remove("open");
-      modal.setAttribute("aria-hidden", "true");
-    }
-
-    searchInput.addEventListener("input", renderDogs);
-    countryFilter.addEventListener("change", renderDogs);
-    climateFilter.addEventListener("change", renderDogs);
-    document.getElementById("closeModal").addEventListener("click", closeModal);
-    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
-
-    renderDogs();
+    searchInput.oninput = render;
+    countryFilter.onchange = render;
+    climateFilter.onchange = render;
+    document.getElementById("closeModal").onclick = () => modal.classList.remove("open");
+    modal.onclick = e => { if (e.target === modal) modal.classList.remove("open"); };
+    render();
   </script>
 </body>
 </html>
