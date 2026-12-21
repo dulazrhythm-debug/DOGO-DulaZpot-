@@ -2,115 +2,806 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101713">
-  <meta name="description" content="DOGO DulaZpot - Explore dog breeds from around the world.">
-  <title>DOGO DulaZpot | World Dog Encyclopedia</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07150f">
+<title>DOGO DulaZpot | The Dog World</title>
+<meta name="description" content="Explore dog breeds, photos, care guides and compare dogs with DOGO DulaZpot.">
+
+<style>
+:root{
+  --bg:#07150f;
+  --panel:#10251a;
+  --panel2:#142d20;
+  --green:#9be3a8;
+  --green2:#4ebc78;
+  --text:#f1f7f1;
+  --muted:#a4b7aa;
+  --line:rgba(255,255,255,.09);
+  --radius:19px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(7,21,15,.94);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  max-width:1250px;margin:auto;padding:14px 22px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;flex-wrap:wrap;
+}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--green)}
+.navlinks{display:flex;gap:19px;align-items:center;flex-wrap:wrap}
+.navlinks a{font-size:13px;color:var(--muted)}
+.navlinks a:hover{color:var(--green)}
+.smallbtn,.primary,.secondary{
+  border:0;border-radius:11px;padding:11px 16px;
+  font-weight:700;
+}
+.smallbtn{background:var(--panel2);color:var(--green)}
+.primary{background:var(--green);color:#092013}
+.secondary{background:#203b2b;color:white;border:1px solid var(--line)}
+.hero{
+  max-width:1250px;margin:auto;padding:65px 22px 48px;
+  display:grid;grid-template-columns:1.1fr .9fr;
+  align-items:center;gap:35px;
+}
+.eyebrow{color:var(--green);font-size:12px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(38px,6vw,70px);line-height:1.04;margin:17px 0}
+.hero p{color:var(--muted);line-height:1.8;max-width:570px}
+.heroimg{
+  min-height:340px;border-radius:28px;overflow:hidden;
+  background:linear-gradient(140deg,#183e2a,#315c3e);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.heroimg img{width:100%;height:100%;min-height:340px;object-fit:cover}
+.heroimg .fallback{font-size:100px}
+.hero-stats{display:flex;gap:25px;margin-top:25px;flex-wrap:wrap}
+.stat strong{display:block;color:var(--green);font-size:24px}
+.stat span{font-size:12px;color:var(--muted)}
+section{max-width:1250px;margin:auto;padding:38px 22px}
+.section-head{
+  display:flex;justify-content:space-between;align-items:end;
+  gap:15px;margin-bottom:22px;flex-wrap:wrap;
+}
+.section-head h2{font-size:29px;margin:0 0 7px}
+.section-head p{color:var(--muted);margin:0;font-size:14px}
+.toolbar{
+  display:grid;grid-template-columns:2fr 1fr 1fr auto;
+  gap:10px;margin-bottom:20px;
+}
+.field{
+  width:100%;background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:13px;color:var(--text);outline:none;
+}
+.field:focus{border-color:var(--green2)}
+.field option{background:var(--panel)}
+.breed-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:17px;
+}
+.dog-card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;transition:.2s;
+  min-width:0;
+}
+.dog-card:hover{transform:translateY(-4px);border-color:#579b6c}
+.dog-photo{
+  height:190px;background:linear-gradient(135deg,#183d29,#355c40);
+  position:relative;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.dog-photo img{width:100%;height:100%;object-fit:cover;cursor:pointer}
+.dog-photo .emoji{font-size:65px}
+.dog-info{padding:15px}
+.dog-info h3{font-size:17px;margin:0 0 7px}
+.dog-info p{font-size:12px;color:var(--muted);margin:0 0 12px}
+.card-actions{display:flex;gap:8px}
+.card-actions button{flex:1;padding:9px 5px;font-size:12px}
+.heart{
+  position:absolute;right:10px;top:10px;
+  width:36px;height:36px;border-radius:50%;border:0;
+  background:rgba(0,0,0,.65);color:white;font-size:18px;
+}
+.heart.active{color:#ff7b91}
+#status{color:var(--muted);font-size:13px;margin:12px 0}
+.pagination{display:flex;justify-content:center;gap:10px;margin-top:25px}
+.empty{
+  grid-column:1/-1;text-align:center;padding:50px 15px;
+  color:var(--muted);background:var(--panel);border-radius:18px;
+}
+.feature-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
+}
+.feature{
+  padding:23px;background:var(--panel);border:1px solid var(--line);
+  border-radius:18px;
+}
+.feature .icon{font-size:30px}
+.feature h3{margin:13px 0 8px}
+.feature p{color:var(--muted);font-size:13px;line-height:1.7}
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.guide{
+  background:var(--panel);padding:20px;border-radius:16px;
+  border:1px solid var(--line)
+}
+.guide h3{margin-top:0}
+.guide p{font-size:13px;line-height:1.7;color:var(--muted)}
+.country-list{display:flex;flex-wrap:wrap;gap:9px}
+.country{
+  background:var(--panel2);border:1px solid var(--line);
+  padding:12px 16px;border-radius:12px;color:var(--text)
+}
+.country:hover{border-color:var(--green)}
+footer{
+  margin-top:40px;border-top:1px solid var(--line);
+  text-align:center;padding:30px 15px;color:var(--muted);
+  font-size:13px;line-height:1.8
+}
+footer strong{color:var(--green)}
+.modal{
+  display:none;position:fixed;inset:0;z-index:50;
+  background:rgba(0,0,0,.83);overflow:auto;padding:20px;
+}
+.modal.show{display:block}
+.modal-box{
+  max-width:900px;margin:25px auto;background:var(--panel);
+  border:1px solid var(--line);border-radius:22px;overflow:hidden;
+}
+.modal-top{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:17px 20px;border-bottom:1px solid var(--line)
+}
+.modal-top h2{margin:0;font-size:21px}
+.close{
+  background:#294333;color:white;border:0;border-radius:10px;
+  padding:9px 14px;font-size:18px
+}
+.profile-body{padding:20px}
+.profile-main{
+  display:grid;grid-template-columns:1fr 1fr;gap:22px;
+}
+.profile-main img{
+  width:100%;height:310px;object-fit:cover;border-radius:15px;
+  background:#193b29
+}
+.profile-text p{color:var(--muted);line-height:1.75;font-size:14px}
+.gallery{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:9px;margin-top:15px
+}
+.gallery img{
+  width:100%;height:110px;object-fit:cover;border-radius:10px;
+  cursor:pointer
+}
+.gallery-controls{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.detail-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:17px
+}
+.detail{
+  padding:13px;background:var(--panel2);border-radius:11px
+}
+.detail small{color:var(--muted);display:block;margin-bottom:5px}
+.detail strong{font-size:14px}
+.compare-select{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px
+}
+.compare-results{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px
+}
+.compare-card{
+  background:var(--panel);padding:15px;border-radius:15px;
+  border:1px solid var(--line)
+}
+.compare-card img{width:100%;height:140px;object-fit:cover;border-radius:10px}
+.compare-card p{font-size:13px;color:var(--muted)}
+.notice{
+  padding:13px 15px;border-radius:12px;
+  background:#172f21;color:#c4ddca;font-size:12px;line-height:1.7;
+  margin:15px 0
+}
+.loading{padding:30px;text-align:center;color:var(--green)}
+@media(max-width:900px){
+  .breed-grid{grid-template-columns:repeat(3,1fr)}
+  .hero{grid-template-columns:1fr}
+  .heroimg{min-height:260px}
+  .toolbar{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .nav{padding:12px 15px}
+  .navlinks{gap:12px}
+  .navlinks a{font-size:11px}
+  .hero{padding-top:40px}
+  .breed-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .dog-photo{height:145px}
+  .dog-info{padding:11px}
+  .dog-info h3{font-size:14px}
+  .card-actions button{font-size:10px}
+  .feature-grid,.guide-grid{grid-template-columns:1fr}
+  .profile-main{grid-template-columns:1fr}
+  .profile-main img{height:240px}
+  .gallery{grid-template-columns:repeat(3,1fr)}
+  .compare-select,.compare-results{grid-template-columns:1fr}
+  .toolbar{grid-template-columns:1fr}
+  section{padding:30px 15px}
+  .hero{padding-left:15px;padding-right:15px}
+}
+</style>
 </head>
+
 <body>
 
-  <header class="topbar">
-    <a class="brand" href="#">
-      <span class="brand-icon">🐾</span>
-      <span>DOGO<span class="brand-light"> DulaZpot</span></span>
-    </a>
-    <nav class="nav-links">
-      <a href="#explore" data-en="Explore" data-si="සොයන්න">Explore</a>
-      <a href="#about" data-en="About" data-si="අපි ගැන">About</a>
+<header>
+  <div class="nav">
+    <a class="logo" href="#">DOGO<span>.</span>DulaZpot</a>
+    <nav class="navlinks">
+      <a href="#breeds" data-en="Breeds" data-si="සුනඛ වර්ග">Breeds</a>
+      <a href="#compare" data-en="Compare" data-si="සසඳන්න">Compare</a>
+      <a href="#countries" data-en="Countries" data-si="රටවල්">Countries</a>
+      <a href="#guide" data-en="Dog Guide" data-si="සුනඛ මාර්ගෝපදේශය">Dog Guide</a>
     </nav>
-    <button id="languageBtn" class="language-btn" type="button">සිංහල</button>
-  </header>
+    <button class="smallbtn" id="langBtn">සිංහල</button>
+  </div>
+</header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <p class="eyebrow" data-en="THE WORLD OF DOGS" data-si="සුනඛ ලෝකය">THE WORLD OF DOGS</p>
-        <h1 data-en="Discover the world, one breed at a time."
-            data-si="එක් එක් සුනඛ වර්ගය හරහා ලෝකය හඳුනාගන්න.">
-          Discover the world, one breed at a time.
-        </h1>
-        <p class="hero-description"
-           data-en="Explore dog breeds, their origins, personalities and care."
-           data-si="ලොව පුරා සුනඛ වර්ග, ඔවුන්ගේ උපත, ගතිගුණ සහ රැකවරණය ගැන දැනගන්න.">
-          Explore dog breeds, their origins, personalities and care.
-        </p>
-        <a href="#explore" class="hero-button" data-en="Explore breeds →" data-si="සුනඛ වර්ග බලන්න →">
-          Explore breeds →
-        </a>
-      </div>
-      <div class="hero-decoration">🐕</div>
-    </section>
+<main>
 
-    <section class="explore-section" id="explore">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow" data-en="BREED DIRECTORY" data-si="සුනඛ නාමාවලිය">BREED DIRECTORY</p>
-          <h2 data-en="Find your favourite breed" data-si="ඔබ කැමති සුනඛ වර්ගය සොයන්න">
-            Find your favourite breed
-          </h2>
-        </div>
-        <p id="resultCount" class="result-count">0 breeds</p>
-      </div>
-
-      <div class="filters">
-        <input id="searchInput" type="search"
-          placeholder="Search dog breeds..." autocomplete="off"
-          aria-label="Search dog breeds">
-
-        <select id="countryFilter" aria-label="Filter by country">
-          <option value="">All countries</option>
-        </select>
-
-        <select id="climateFilter" aria-label="Filter by climate">
-          <option value="">All climates</option>
-          <option value="Cold">Cold climate</option>
-          <option value="Warm">Warm climate</option>
-          <option value="Adaptable">Adaptable</option>
-        </select>
-
-        <button id="resetBtn" class="reset-btn" type="button">Reset</button>
-      </div>
-
-      <div id="breedGrid" class="breed-grid"></div>
-
-      <div id="emptyState" class="empty-state" hidden>
-        <span>🐾</span>
-        <h3 data-en="No breeds found" data-si="සුනඛ වර්ග හමු වුණේ නැහැ">No breeds found</h3>
-        <p data-en="Try another name or filter." data-si="වෙනත් නමක් හෝ පෙරහනක් උත්සාහ කරන්න.">
-          Try another name or filter.
-        </p>
-      </div>
-    </section>
-
-    <section class="about-section" id="about">
-      <p class="eyebrow" data-en="ABOUT DOGO" data-si="DOGO ගැන">ABOUT DOGO</p>
-      <h2 data-en="A little more understanding. A lot more love."
-          data-si="වැඩි අවබෝධයක්. වැඩි ආදරයක්.">
-        A little more understanding. A lot more love.
-      </h2>
-      <p data-en="DOGO DulaZpot is a growing dog-breed learning project. Discover the unique stories and needs of dogs around the world."
-         data-si="DOGO DulaZpot යනු ලොව පුරා සුනඛ වර්ග පිළිබඳ දැනුම ලබාදෙන වර්ධනය වෙමින් පවතින ව්‍යාපෘතියකි.">
-        DOGO DulaZpot is a growing dog-breed learning project. Discover the unique stories and needs of dogs around the world.
-      </p>
-    </section>
-  </main>
-
-  <footer>
-    <a class="footer-brand" href="#">🐾 DOGO DulaZpot</a>
-    <p>Created &amp; Developed by DULEN SATHMIRA</p>
-    <p>© <span id="year"></span> DOGO DulaZpot. All rights reserved.</p>
-  </footer>
-
-  <div id="profileModal" class="modal" aria-hidden="true">
-    <div class="modal-backdrop" id="modalBackdrop"></div>
-    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
-      <button id="closeModal" class="close-modal" type="button" aria-label="Close">×</button>
-      <div id="profileContent"></div>
+<div class="hero">
+  <div>
+    <div class="eyebrow">WELCOME TO THE DOG WORLD</div>
+    <h1 data-en="Discover the world of dogs." data-si="සුනඛ ලෝකය සොයා යන්න.">Discover the world of dogs.</h1>
+    <p data-en="Explore dog breeds, discover their characteristics, view photographs and learn how to care for your best friend."
+       data-si="සුනඛ වර්ග හඳුනාගන්න. ඔවුන්ගේ ලක්ෂණ, ඡායාරූප සහ නිසි රැකවරණය පිළිබඳ දැනගන්න.">
+       Explore dog breeds, discover their characteristics, view photographs and learn how to care for your best friend.
+    </p>
+    <button class="primary" onclick="document.getElementById('breeds').scrollIntoView()"
+      data-en="Explore Breeds →" data-si="සුනඛ වර්ග බලන්න →">Explore Breeds →</button>
+    <div class="hero-stats">
+      <div class="stat"><strong id="breedCount">—</strong><span data-en="Available entries" data-si="ලබාගත හැකි වර්ග">Available entries</span></div>
+      <div class="stat"><strong>100%</strong><span data-en="Online images" data-si="Online ඡායාරූප">Online images</span></div>
+      <div class="stat"><strong>2</strong><span data-en="Languages" data-si="භාෂා">Languages</span></div>
     </div>
   </div>
+  <div class="heroimg" id="heroImage"><div class="fallback">🐕</div></div>
+</div>
 
+<section id="breeds">
+  <div class="section-head">
+    <div>
+      <h2 data-en="Explore Dog Breeds" data-si="සුනඛ වර්ග ගවේෂණය">Explore Dog Breeds</h2>
+      <p data-en="Browse breeds and sub-breeds available in our image database."
+         data-si="අපගේ ඡායාරූප දත්ත ගබඩාවේ ඇති ප්‍රධාන වර්ග සහ උප වර්ග බලන්න.">
+         Browse breeds and sub-breeds available in our image database.
+      </p>
+    </div>
+    <button class="secondary" id="favoritesBtn" data-en="♥ Favorites" data-si="♥ ප්‍රියතම">♥ Favorites</button>
+  </div>
+
+  <div class="toolbar">
+    <input class="field" id="search" placeholder="Search dog breeds...">
+    <select class="field" id="groupFilter">
+      <option value="all">All entries</option>
+      <option value="main">Main breeds</option>
+      <option value="sub">Sub-breeds</option>
+    </select>
+    <select class="field" id="sortFilter">
+      <option value="az">Name A – Z</option>
+      <option value="za">Name Z – A</option>
+    </select>
+    <button class="secondary" id="resetBtn">Reset</button>
+  </div>
+
+  <div id="status">Loading dog breeds...</div>
+  <div class="breed-grid" id="breedGrid">
+    <div class="loading">🐾 Loading the dog world...</div>
+  </div>
+  <div class="pagination">
+    <button class="secondary" id="prevBtn">← Previous</button>
+    <span id="pageInfo" style="padding:12px;color:var(--muted)">1</span>
+    <button class="secondary" id="nextBtn">Next →</button>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="section-head">
+    <div>
+      <h2 data-en="Breed Comparison" data-si="සුනඛ වර්ග සසඳීම">Breed Comparison</h2>
+      <p data-en="Choose up to three entries to compare their available information."
+         data-si="සසඳීම සඳහා වර්ග තුනක් දක්වා තෝරාගන්න.">Choose up to three entries to compare their available information.</p>
+    </div>
+  </div>
+  <div class="compare-select">
+    <select class="field comparePick" id="compare1"><option value="">Select first breed</option></select>
+    <select class="field comparePick" id="compare2"><option value="">Select second breed</option></select>
+    <select class="field comparePick" id="compare3"><option value="">Select third breed</option></select>
+  </div>
+  <div class="notice">Comparison data is limited to verified information available in this version. Unknown facts are not guessed.</div>
+  <div class="compare-results" id="compareResults"></div>
+</section>
+
+<section id="countries">
+  <div class="section-head">
+    <div>
+      <h2 data-en="Explore by Country" data-si="රට අනුව ගවේෂණය">Explore by Country</h2>
+      <p data-en="Some well-known dog breeds and their commonly recognised countries of origin."
+         data-si="ප්‍රසිද්ධ සුනඛ වර්ග කිහිපයක් සහ ඒවායේ සාමාන්‍යයෙන් පිළිගත් උපන් රටවල්.">
+         Some well-known dog breeds and their commonly recognised countries of origin.
+      </p>
+    </div>
+  </div>
+  <div class="country-list" id="countryList"></div>
+  <div class="notice" data-en="Country of origin is shown only for selected breeds with commonly documented origins. It does not mean that all breeds from a country are listed."
+       data-si="උපන් රට පිළිබඳ තොරතුරු දක්වන්නේ සාමාන්‍යයෙන් ලේඛනගත කර ඇති තෝරාගත් වර්ග සඳහා පමණි.">
+       Country of origin is shown only for selected breeds with commonly documented origins. It does not mean that all breeds from a country are listed.
+  </div>
+</section>
+
+<section id="guide">
+  <div class="section-head">
+    <div>
+      <h2 data-en="Dog Owner Guide" data-si="සුනඛ හිමිකරුවන්ට මාර්ගෝපදේශය">Dog Owner Guide</h2>
+      <p data-en="Basic responsible dog-care information."
+         data-si="සුනඛයන් නිසි ලෙස රැකබලා ගැනීම පිළිබඳ මූලික තොරතුරු.">Basic responsible dog-care information.</p>
+    </div>
+  </div>
+  <div class="guide-grid" id="guideGrid"></div>
+  <div class="notice" data-en="This guide is educational and does not replace advice from a qualified veterinarian. Feeding amounts and medical care must be individualised."
+       data-si="මෙම මාර්ගෝපදේශය අධ්‍යාපනික තොරතුරු සඳහා පමණි. පශු වෛද්‍ය උපදෙස් වෙනුවට භාවිත නොකරන්න.">
+       This guide is educational and does not replace advice from a qualified veterinarian.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>DOGO DulaZpot</strong><br>
+  The Dog World – Explore, Learn & Care<br>
+  Created & Developed by <strong>DULEN SATHMIRA</strong><br>
+  <span>© <span id="year"></span> DOGO DulaZpot</span>
+</footer>
+
+<div class="modal" id="profileModal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h2 id="profileTitle">Dog Profile</h2>
+      <button class="close" onclick="closeProfile()">✕</button>
+    </div>
+    <div class="profile-body" id="profileBody"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+const API = "https://dog.ceo/api";
+const $ = id => document.getElementById(id);
+
+let allDogs = [];
+let visibleDogs = [];
+let currentPage = 1;
+const perPage = 12;
+let favorites = JSON.parse(localStorage.getItem("dogoFavorites") || "[]");
+let favoritesOnly = false;
+let currentLanguage = "en";
+let activeGallery = [];
+let galleryIndex = 0;
+
+const known = {
+  "affenpinscher":{origin:"Germany",size:"Small",life:"12–15 years"},
+  "african":{origin:"Africa",size:"Varies",life:"Not verified"},
+  "airedale":{origin:"England",size:"Large",life:"11–14 years"},
+  "akita":{origin:"Japan",size:"Large",life:"10–13 years"},
+  "basenji":{origin:"Central Africa",size:"Small–Medium",life:"13–14 years"},
+  "beagle":{origin:"England",size:"Small–Medium",life:"10–15 years"},
+  "boxer":{origin:"Germany",size:"Large",life:"10–12 years"},
+  "bulldog":{origin:"England",size:"Medium",life:"8–10 years"},
+  "chihuahua":{origin:"Mexico",size:"Small",life:"14–16 years"},
+  "chow":{origin:"China",size:"Medium",life:"9–15 years"},
+  "collie":{origin:"Scotland",size:"Medium–Large",life:"12–14 years"},
+  "corgi":{origin:"Wales",size:"Small",life:"12–15 years"},
+  "dachshund":{origin:"Germany",size:"Small",life:"12–16 years"},
+  "dalmatian":{origin:"Croatia",size:"Large",life:"11–13 years"},
+  "doberman":{origin:"Germany",size:"Large",life:"10–13 years"},
+  "germanshepherd":{origin:"Germany",size:"Large",life:"9–13 years"},
+  "greatdane":{origin:"Germany",size:"Giant",life:"7–10 years"},
+  "husky":{origin:"Siberia",size:"Medium–Large",life:"12–14 years"},
+  "labrador":{origin:"Canada",size:"Large",life:"10–12 years"},
+  "malamute":{origin:"Alaska",size:"Large",life:"10–14 years"},
+  "maltese":{origin:"Malta",size:"Small",life:"12–15 years"},
+  "pomeranian":{origin:"Central Europe",size:"Small",life:"12–16 years"},
+  "poodle":{origin:"Germany / France",size:"Varies",life:"10–18 years"},
+  "pug":{origin:"China",size:"Small",life:"13–15 years"},
+  "rottweiler":{origin:"Germany",size:"Large",life:"8–10 years"},
+  "samoyed":{origin:"Siberia",size:"Large",life:"12–14 years"},
+  "shiba":{origin:"Japan",size:"Small–Medium",life:"13–16 years"},
+  "shihtzu":{origin:"Tibet / China",size:"Small",life:"10–16 years"},
+  "spaniel":{origin:"Various",size:"Varies",life:"Varies"},
+  "terrier":{origin:"Various",size:"Varies",life:"Varies"},
+  "whippet":{origin:"England",size:"Medium",life:"12–15 years"}
+};
+
+const guides = [
+ {
+  icon:"🥣",
+  en:"Nutrition",
+  si:"පෝෂණය",
+  enText:"Provide a complete and balanced diet appropriate for your dog's age, size and activity. Keep clean drinking water available. Ask a veterinarian about portions and special diets.",
+  siText:"වයස, ප්‍රමාණය සහ ක්‍රියාශීලීත්වයට ගැළපෙන සමබර ආහාර ලබාදෙන්න. පිරිසිදු ජලය නිතර ලබාගත හැකි ලෙස තබන්න. ආහාර ප්‍රමාණය ගැන පශු වෛද්‍ය උපදෙස් ගන්න."
+ },
+ {
+  icon:"🎓",
+  en:"Training",
+  si:"පුහුණුව",
+  enText:"Use reward-based training, consistency and patience. Begin socialisation early and avoid punishment-based methods.",
+  siText:"ත්‍යාග සහ ප්‍රශංසා මත පදනම් වූ පුහුණුව භාවිත කරන්න. ඉවසීමෙන් සහ එකම ක්‍රමයකට පුහුණු කරන්න. කුඩා කාලයේ සිට සමාජගත කරන්න."
+ },
+ {
+  icon:"🩺",
+  en:"Health",
+  si:"සෞඛ්‍යය",
+  enText:"Arrange regular veterinary check-ups, vaccinations and parasite prevention. Seek professional help if your dog shows unusual symptoms.",
+  siText:"නිතිපතා පශු වෛද්‍ය පරීක්ෂණ, එන්නත් සහ පරපෝෂිත වැළැක්වීම සිදුකරන්න. අසාමාන්‍ය රෝග ලක්ෂණ තිබේ නම් වහාම වෘත්තීය උපදෙස් ගන්න."
+ },
+ {
+  icon:"🧼",
+  en:"Grooming",
+  si:"පිරිසිදු කිරීම",
+  enText:"Brush the coat according to its type. Check ears, nails, skin and teeth regularly. Grooming needs differ between breeds.",
+  siText:"ලොම් වර්ගයට ගැළපෙන ලෙස පීරන්න. කන්, නිය, සම සහ දත් පරීක්ෂා කරන්න. එක් එක් වර්ගයේ පිරිසිදු කිරීමේ අවශ්‍යතා වෙනස් වේ."
+ },
+ {
+  icon:"🏃",
+  en:"Exercise",
+  si:"ව්‍යායාම",
+  enText:"Provide suitable daily activity and mental enrichment. Match exercise to your dog's age, health and breed characteristics.",
+  siText:"දිනපතා සුදුසු ව්‍යායාම සහ මානසික ක්‍රියාකාරකම් ලබාදෙන්න. වයස, සෞඛ්‍යය සහ වර්ගයේ ලක්ෂණ අනුව ව්‍යායාම තෝරන්න."
+ },
+ {
+  icon:"🐶",
+  en:"Puppy Care",
+  si:"පැටවුන් රැකවරණය",
+  enText:"Puppies need safe surroundings, appropriate food, veterinary guidance, gentle handling and early positive socialisation.",
+  siText:"කුඩා පැටවුන්ට ආරක්ෂිත පරිසරයක්, සුදුසු ආහාර, පශු වෛද්‍ය උපදෙස්, මෘදු හැසිරීම සහ හොඳ සමාජගත කිරීම අවශ්‍ය වේ."
+ }
+];
+
+function niceName(d){
+  const words = d.sub ? [d.sub,d.breed] : [d.breed];
+  return words.join(" ").replace(/\b\w/g,c=>c.toUpperCase());
+}
+
+function apiPath(d, action){
+  const b = encodeURIComponent(d.breed);
+  const s = d.sub ? "/" + encodeURIComponent(d.sub) : "";
+  return `${API}/breed/${b}${s}/images/${action}`;
+}
+
+async function apiJSON(url){
+  const r = await fetch(url);
+  if(!r.ok) throw new Error("API request failed");
+  const j = await r.json();
+  if(j.status !== "success") throw new Error("No data");
+  return j.message;
+}
+
+async function loadBreeds(){
+  $("status").textContent = "Connecting to the dog image database...";
+  try{
+    const data = await apiJSON(`${API}/breeds/list/all`);
+    allDogs = [];
+    Object.entries(data).forEach(([breed,subs])=>{
+      if(subs && subs.length){
+        subs.forEach(sub=>{
+          allDogs.push({breed,sub,type:"sub"});
+        });
+      }else{
+        allDogs.push({breed,sub:"",type:"main"});
+      }
+    });
+    allDogs.sort((a,b)=>niceName(a).localeCompare(niceName(b)));
+    $("breedCount").textContent = allDogs.length + "+";
+    $("status").textContent = `${allDogs.length} entries available from the Dog CEO image database.`;
+    fillCompareOptions();
+    render();
+    loadHeroImage();
+  }catch(err){
+    $("status").textContent = "Could not connect to the image database. Please check your internet connection and reload.";
+    $("breedGrid").innerHTML = `<div class="empty">🐾 Unable to load breeds right now.<br><br><button class="primary" onclick="loadBreeds()">Try Again</button></div>`;
+  }
+}
+
+async function loadImage(dog){
+  try{
+    const result = await apiJSON(apiPath(dog,"random"));
+    return Array.isArray(result) ? result[0] : result;
+  }catch(e){return "";}
+}
+
+async function loadHeroImage(){
+  const url = await loadImage({breed:"retriever",sub:""});
+  if(url) $("heroImage").innerHTML = `<img src="${url}" alt="Dog photograph" onerror="this.remove()">`;
+}
+
+function render(){
+  const q = $("search").value.trim().toLowerCase();
+  const group = $("groupFilter").value;
+  const sort = $("sortFilter").value;
+
+  visibleDogs = allDogs.filter(d=>{
+    const name = niceName(d).toLowerCase();
+    const matches = name.includes(q) || d.breed.includes(q) || (d.sub||"").includes(q);
+    const typeMatch = group==="all" || d.type===group;
+    const favMatch = !favoritesOnly || favorites.includes(key(d));
+    return matches && typeMatch && favMatch;
+  });
+
+  if(sort==="za") visibleDogs.reverse();
+  currentPage = Math.min(currentPage,Math.max(1,Math.ceil(visibleDogs.length/perPage)));
+  const start = (currentPage-1)*perPage;
+  const pageItems = visibleDogs.slice(start,start+perPage);
+
+  $("status").textContent = `${visibleDogs.length} matching entries`;
+  $("pageInfo").textContent = `${currentPage} / ${Math.max(1,Math.ceil(visibleDogs.length/perPage))}`;
+
+  if(!pageItems.length){
+    $("breedGrid").innerHTML = `<div class="empty">No matching breeds found.</div>`;
+    return;
+  }
+
+  $("breedGrid").innerHTML = pageItems.map(d=>{
+    const k = key(d);
+    return `
+      <article class="dog-card">
+        <div class="dog-photo" id="photo-${safeId(k)}">
+          <div class="emoji">🐕</div>
+          <button class="heart ${favorites.includes(k)?"active":""}" onclick="toggleFavorite('${k}',event)" aria-label="Favorite">♥</button>
+        </div>
+        <div class="dog-info">
+          <h3>${escapeHTML(niceName(d))}</h3>
+          <p>${d.type==="sub"?"Sub-breed":"Main breed"} · Image database</p>
+          <div class="card-actions">
+            <button class="primary" onclick="openProfile('${k}')">Explore</button>
+            <button class="secondary" onclick="quickCompare('${k}')">Compare</button>
+          </div>
+        </div>
+      </article>`;
+  }).join("");
+
+  pageItems.forEach(async d=>{
+    const k=key(d);
+    const url=await loadImage(d);
+    const holder=$("photo-"+safeId(k));
+    if(url && holder){
+      const img=document.createElement("img");
+      img.src=url;
+      img.alt=niceName(d);
+      img.loading="lazy";
+      img.onclick=()=>openProfile(k);
+      holder.insertBefore(img,holder.firstChild);
+      const emoji=holder.querySelector(".emoji");
+      if(emoji) emoji.remove();
+    }
+  });
+}
+
+function key(d){return d.breed+(d.sub?"-"+d.sub:"");}
+function safeId(s){return s.replace(/[^a-z0-9]/gi,"-");}
+function findDog(k){return allDogs.find(d=>key(d)===k);}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function toggleFavorite(k,e){
+ if(e)e.stopPropagation();
+ if(favorites.includes(k)) favorites=favorites.filter(x=>x!==k);
+ else favorites.push(k);
+ localStorage.setItem("dogoFavorites",JSON.stringify(favorites));
+ render();
+}
+
+$("favoritesBtn").onclick=()=>{
+ favoritesOnly=!favoritesOnly;
+ $("favoritesBtn").textContent=favoritesOnly?"Show All":"♥ Favorites";
+ currentPage=1;render();
+};
+
+$("search").addEventListener("input",()=>{currentPage=1;render();});
+$("groupFilter").addEventListener("change",()=>{currentPage=1;render();});
+$("sortFilter").addEventListener("change",()=>{currentPage=1;render();});
+$("resetBtn").onclick=()=>{
+ $("search").value="";
+ $("groupFilter").value="all";
+ $("sortFilter").value="az";
+ favoritesOnly=false;
+ $("favoritesBtn").textContent="♥ Favorites";
+ currentPage=1;render();
+};
+$("prevBtn").onclick=()=>{if(currentPage>1){currentPage--;render();}};
+$("nextBtn").onclick=()=>{
+ if(currentPage<Math.ceil(visibleDogs.length/perPage)){currentPage++;render();}
+};
+
+async function openProfile(k){
+ const dog=findDog(k);
+ if(!dog)return;
+ $("profileModal").classList.add("show");
+ $("profileTitle").textContent=niceName(dog);
+ $("profileBody").innerHTML='<div class="loading">Loading photographs...</div>';
+ try{
+   const urls=await apiJSON(apiPath(dog,"random/8"));
+   activeGallery=Array.isArray(urls)?urls:[urls];
+   galleryIndex=0;
+   showProfile(dog);
+ }catch(e){
+   $("profileBody").innerHTML='<div class="empty">Images could not be loaded. Please try again.</div>';
+ }
+}
+
+function showProfile(dog){
+ const name=niceName(dog);
+ const base=known[dog.breed] || null;
+ const origin=base?base.origin:"Not verified";
+ const size=base?base.size:"Not verified";
+ const life=base?base.life:"Not verified";
+ const isSi=currentLanguage==="si";
+
+ $("profileBody").innerHTML=`
+ <div class="profile-main">
+  <div>
+   <img id="mainGalleryImage" src="${activeGallery[galleryIndex]}" alt="${escapeHTML(name)}">
+   <div class="gallery-controls">
+    <button class="secondary" onclick="galleryMove(-1)">← Previous</button>
+    <button class="secondary" onclick="galleryMove(1)">Next →</button>
+    <button class="secondary" onclick="zoomImage()">Zoom</button>
+   </div>
+  </div>
+  <div class="profile-text">
+   <h2>${escapeHTML(name)}</h2>
+   <p>${isSi?"මෙම නම Dog CEO ඡායාරූප දත්ත ගබඩාවේ ලැයිස්තුවෙන් ලබාගෙන ඇත.":"This entry is listed in the Dog CEO image database."}</p>
+   <div class="detail-grid">
+    <div class="detail"><small>${isSi?"උපන් රට":"Country of origin"}</small><strong>${origin}</strong></div>
+    <div class="detail"><small>${isSi?"ප්‍රමාණය":"Size"}</small><strong>${size}</strong></div>
+    <div class="detail"><small>${isSi?"ආයු කාලය":"Lifespan"}</small><strong>${life}</strong></div>
+    <div class="detail"><small>Database</small><strong>Dog CEO</strong></div>
+   </div>
+   <div class="notice">${isSi?"සම්පූර්ණ ඉතිහාසය, ගතිගුණ සහ සෞඛ්‍ය තොරතුරු තහවුරු කළ පසු එක් කරනු ලැබේ. නොදන්නා තොරතුරු අනුමාන කර නැත.":"Detailed history, temperament and health information will be added when verified. Unknown facts are not guessed."}</div>
+   <a class="secondary" style="display:inline-block" target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/${encodeURIComponent(name.replaceAll(" ","_"))}">Wikipedia source ↗</a>
+  </div>
+ </div>
+ <h3 style="margin-top:25px">${isSi?"ඡායාරූප ගැලරිය":"Photo Gallery"}</h3>
+ <div class="gallery">
+  ${activeGallery.map((url,i)=>`<img src="${url}" alt="${escapeHTML(name)} photo ${i+1}" onclick="setGallery(${i})">`).join("")}
+ </div>`;
+}
+
+function galleryMove(direction){
+ if(!activeGallery.length)return;
+ galleryIndex=(galleryIndex+direction+activeGallery.length)%activeGallery.length;
+ $("mainGalleryImage").src=activeGallery[galleryIndex];
+}
+function setGallery(i){
+ galleryIndex=i;
+ $("mainGalleryImage").src=activeGallery[i];
+}
+function zoomImage(){
+ const img=$("mainGalleryImage");
+ if(!img)return;
+ window.open(img.src,"_blank","noopener");
+}
+function closeProfile(){$("profileModal").classList.remove("show");}
+$("profileModal").addEventListener("click",e=>{
+ if(e.target===$("profileModal"))closeProfile();
+});
+
+function fillCompareOptions(){
+ document.querySelectorAll(".comparePick").forEach(select=>{
+  const first=select.options[0];
+  select.innerHTML="";
+  select.appendChild(first);
+  allDogs.forEach(d=>{
+   const op=document.createElement("option");
+   op.value=key(d);op.textContent=niceName(d);
+   select.appendChild(op);
+  });
+ });
+}
+
+function quickCompare(k){
+ $("compare1").value=k;
+ document.getElementById("compare").scrollIntoView({behavior:"smooth"});
+ updateCompare();
+}
+document.querySelectorAll(".comparePick").forEach(el=>el.addEventListener("change",updateCompare));
+
+async function updateCompare(){
+ const selected=[...new Set(["compare1","compare2","compare3"].map(id=>$(id).value).filter(Boolean))];
+ const box=$("compareResults");
+ if(!selected.length){box.innerHTML="";return;}
+ box.innerHTML=selected.map(k=>{
+  const d=findDog(k),m=known[d.breed]||{};
+  return `<div class="compare-card">
+    <h3>${escapeHTML(niceName(d))}</h3>
+    <p>Origin: ${m.origin||"Not verified"}</p>
+    <p>Size: ${m.size||"Not verified"}</p>
+    <p>Lifespan: ${m.life||"Not verified"}</p>
+    <p>Type: ${d.type==="sub"?"Sub-breed":"Main breed"}</p>
+  </div>`;
+ }).join("");
+}
+
+function renderCountries(){
+ const countries=[...new Set(Object.values(known).map(x=>x.origin))].sort();
+ $("countryList").innerHTML=countries.map(c=>
+  `<button class="country" onclick="countrySearch('${escapeHTML(c)}')">${escapeHTML(c)}</button>`
+ ).join("");
+}
+function countrySearch(country){
+ $("search").value="";
+ $("groupFilter").value="all";
+ favoritesOnly=false;
+ const matches=allDogs.filter(d=>(known[d.breed]||{}).origin===country);
+ visibleDogs=matches;
+ currentPage=1;
+ $("status").textContent=matches.length+" entries with this documented origin";
+ $("breedGrid").innerHTML="";
+ if(!matches.length){
+  $("breedGrid").innerHTML='<div class="empty">No entries available for this country.</div>';
+ }else{
+  const pageItems=matches.slice(0,perPage);
+  $("breedGrid").innerHTML=pageItems.map(d=>`
+   <article class="dog-card">
+    <div class="dog-photo" id="country-${safeId(key(d))}"><div class="emoji">🐕</div></div>
+    <div class="dog-info"><h3>${escapeHTML(niceName(d))}</h3>
+    <p>${escapeHTML(country)}</p>
+    <button class="primary" onclick="openProfile('${key(d)}')">Explore</button></div>
+   </article>`).join("");
+  pageItems.forEach(async d=>{
+   const url=await loadImage(d),holder=$("country-"+safeId(key(d)));
+   if(url&&holder)holder.innerHTML=`<img src="${url}" alt="${escapeHTML(niceName(d))}" onclick="openProfile('${key(d)}')">`;
+  });
+ }
+ $("breeds").scrollIntoView({behavior:"smooth"});
+}
+
+function renderGuides(){
+ $("guideGrid").innerHTML=guides.map(g=>`
+  <article class="guide">
+   <div class="icon">${g.icon}</div>
+   <h3>${currentLanguage==="si"?g.si:g.en}</h3>
+   <p>${currentLanguage==="si"?g.siText:g.enText}</p>
+  </article>`).join("");
+}
+
+$("langBtn").onclick=()=>{
+ currentLanguage=currentLanguage==="en"?"si":"en";
+ document.documentElement.lang=currentLanguage;
+ $("langBtn").textContent=currentLanguage==="en"?"සිංහල":"English";
+ document.querySelectorAll("[data-en][data-si]").forEach(el=>{
+  el.textContent=el.dataset[currentLanguage];
+ });
+ $("search").placeholder=currentLanguage==="si"?"සුනඛ වර්ග සොයන්න...":"Search dog breeds...";
+ renderGuides();
+ const open=findDog($("profileTitle").dataset.key);
+ if(open)showProfile(open);
+};
+
+$("year").textContent=new Date().getFullYear();
+renderCountries();
+renderGuides();
+loadBreeds();
+</script>
 </body>
 </html>
